@@ -18,7 +18,6 @@ export const NAV_LINKS = [
   { to: '/safety', label: 'Safety' },
   { to: '/drive', label: 'Drive with us' },
   { to: '/about', label: 'About' },
-  { to: '/blog', label: 'Blog' },
 ];
 
 export const STATS = [

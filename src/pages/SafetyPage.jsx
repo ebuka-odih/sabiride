@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero.jsx';
+import { VerifiedCard } from '../components/HeroMedia.jsx';
 import { LiveTile } from '../components/home/Tiles.jsx';
 import { Faq, FinalCta, Safety } from '../components/home/Sections.jsx';
 import { ArrowIcon, CheckIcon, PhoneIcon, PinIcon, StarIcon } from '../components/Icons.jsx';
@@ -25,6 +26,7 @@ export default function SafetyPage() {
   return (
     <>
       <PageHero
+        media={<VerifiedCard />}
         tone="night"
         kicker="Safety"
         title={<>Every trip,<br />protected.</>}

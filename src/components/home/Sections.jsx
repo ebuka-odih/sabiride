@@ -77,7 +77,7 @@ export function Journey({
           <h2 className="h2">{title}</h2>
           <p className="lede">{lede}</p>
         </div>
-        <div className="jtrack">
+        <div className={`jtrack jtrack-${steps.length}`}>
           <div className="jline"><i /><TopCar className="jcar" color="var(--blue)" lights /></div>
           {steps.map((s, i) => (
             <div className="jstep" key={s.title}><div className="n">{i + 1}</div><h3>{s.title}</h3><p>{s.text}</p></div>

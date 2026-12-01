@@ -23,10 +23,11 @@ export default function Footer() {
           </div>
           <div>
             <h6>Products</h6>
-            <Link to="/services#rides">Rides</Link>
-            <Link to="/services#dispatch">Dispatch</Link>
-            <Link to="/services#more">Food delivery</Link>
-            <Link to="/services#more">Grocery delivery</Link>
+            <Link to="/services#svc-rides">Rides</Link>
+            <Link to="/services#svc-vip">VIP ride</Link>
+            <Link to="/services#svc-dispatch">Dispatch</Link>
+            <Link to="/services#svc-food">Food delivery</Link>
+            <Link to="/services#svc-groceries">Groceries</Link>
             <a href="https://sabicash.sabiride.net" target="_blank" rel="noopener noreferrer">Sabi Cash</a>
           </div>
           <div>

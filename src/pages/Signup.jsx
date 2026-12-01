@@ -11,17 +11,19 @@ const ROLES = [
   { id: 'driver', label: 'Driver', hint: 'Drive with your car' },
   { id: 'dispatch', label: 'Dispatch rider', hint: 'Deliver with a bike' },
 ];
-const CITIES = ['Abuja', 'Lagos', 'Port Harcourt', 'Kano', 'Ibadan', 'Other'];
+const STATES = ['Abia', 'Adamawa', 'Akwa Ibom', 'Anambra', 'Bauchi', 'Bayelsa', 'Benue', 'Borno', 'Cross River', 'Delta', 'Ebonyi', 'Edo', 'Ekiti', 'Enugu', 'FCT Abuja', 'Gombe', 'Imo', 'Jigawa', 'Kaduna', 'Kano', 'Katsina', 'Kebbi', 'Kogi', 'Kwara', 'Lagos', 'Nasarawa', 'Niger', 'Ogun', 'Ondo', 'Osun', 'Oyo', 'Plateau', 'Rivers', 'Sokoto', 'Taraba', 'Yobe', 'Zamfara'];
 
-const EMPTY = { name: '', phone: '', email: '', city: 'Abuja', vehicle: '', plate: '', agree: false };
+const EMPTY = { firstName: '', lastName: '', phone: '', email: '', gender: '', state: 'FCT Abuja', address: '', referral: '', vehicle: '', plate: '', agree: false };
 
 function validate(v, role) {
   const e = {};
-  if (v.name.trim().length < 2) e.name = 'Enter your full name.';
+  if (!v.firstName.trim()) e.firstName = 'Enter your first name.';
+  if (!v.lastName.trim()) e.lastName = 'Enter your last name.';
   const digits = v.phone.replace(/\D/g, '');
   if (!/^(0\d{10}|234\d{10})$/.test(digits)) e.phone = 'Enter a Nigerian number, e.g. 0803 123 4567.';
   if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) e.email = 'That email address looks incomplete.';
   if (role !== 'rider') {
+    if (v.address.trim().length < 5) e.address = 'Enter your home address.';
     if (!v.vehicle.trim()) e.vehicle = role === 'driver' ? 'Tell us the make and model of your car.' : 'Tell us what you ride.';
     if (!v.plate.trim()) e.plate = 'Enter your plate number.';
   }
@@ -85,6 +87,7 @@ export default function Signup() {
             {isPartner
               ? 'Tell us about yourself and your vehicle. We will guide you through verification before your first trip.'
               : 'Create your account, then download the app to offer your first fare.'}
+            {' '}It takes about 2 minutes.
           </p>
           {isPartner ? (
             <div className="signup-docs">
@@ -100,7 +103,7 @@ export default function Signup() {
           {status === 'done' ? (
             <div className="form-done" role="status">
               <span className="done-badge"><CheckIcon /></span>
-              <h2>Thanks, {values.name.split(' ')[0]}.</h2>
+              <h2>Thanks, {values.firstName.trim()}.</h2>
               <p>
                 {isPartner
                   ? 'We have your details. Our team will contact you on ' + values.phone + ' about the next step: verifying your documents.'
@@ -119,9 +122,14 @@ export default function Signup() {
                 ))}
               </fieldset>
 
-              <Field label="Full name" name="name" error={errors.name}>
-                <input {...aria('name')} autoComplete="name" value={values.name} onChange={set('name')} />
-              </Field>
+              <div className="field-row">
+                <Field label="First name" name="firstName" error={errors.firstName}>
+                  <input {...aria('firstName')} autoComplete="given-name" value={values.firstName} onChange={set('firstName')} />
+                </Field>
+                <Field label="Last name" name="lastName" error={errors.lastName}>
+                  <input {...aria('lastName')} autoComplete="family-name" value={values.lastName} onChange={set('lastName')} />
+                </Field>
+              </div>
               <div className="field-row">
                 <Field label="Phone number" name="phone" error={errors.phone}>
                   <input {...aria('phone')} type="tel" inputMode="tel" autoComplete="tel" placeholder="0803 123 4567" value={values.phone} onChange={set('phone')} />
@@ -130,11 +138,25 @@ export default function Signup() {
                   <input {...aria('email')} type="email" autoComplete="email" value={values.email} onChange={set('email')} />
                 </Field>
               </div>
-              <Field label="City" name="city">
-                <select id="city" value={values.city} onChange={set('city')}>
-                  {CITIES.map((c) => <option key={c}>{c}</option>)}
-                </select>
-              </Field>
+              <div className="field-row">
+                <Field label="State" name="state">
+                  <select id="state" value={values.state} onChange={set('state')}>
+                    {STATES.map((c) => <option key={c}>{c}</option>)}
+                  </select>
+                </Field>
+                <Field label="Gender" name="gender" optional>
+                  <select id="gender" value={values.gender} onChange={set('gender')}>
+                    <option value="">Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                  </select>
+                </Field>
+              </div>
+              {isPartner && (
+                <Field label="Address" name="address" error={errors.address}>
+                  <input {...aria('address')} autoComplete="street-address" value={values.address} onChange={set('address')} />
+                </Field>
+              )}
 
               {isPartner && (
                 <div className="field-row">
@@ -146,6 +168,10 @@ export default function Signup() {
                   </Field>
                 </div>
               )}
+
+              <Field label="Referral code" name="referral" optional>
+                <input id="referral" value={values.referral} onChange={set('referral')} />
+              </Field>
 
               <label className={`check${errors.agree ? ' has-error' : ''}`} htmlFor="agree">
                 <input type="checkbox" {...aria('agree')} checked={values.agree} onChange={set('agree')} />

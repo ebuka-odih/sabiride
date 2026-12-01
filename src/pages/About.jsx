@@ -1,15 +1,32 @@
 import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero.jsx';
+import { AboutPhoto } from '../components/HeroMedia.jsx';
 import { FinalCta, Stats } from '../components/home/Sections.jsx';
-import { ArrowIcon, MailIcon, NairaIcon, PhoneIcon, PinIcon, ShieldIcon, StarIcon } from '../components/Icons.jsx';
+import { ArrowIcon, CheckIcon, MailIcon, PhoneIcon, PinIcon, ShieldIcon, SplitIcon, StarIcon, TrendIcon } from '../components/Icons.jsx';
 import { usePageTitle } from '../components/Layout.jsx';
-import { CONTACT } from '../lib/site.js';
+import { CONTACT, DAILY_FEE } from '../lib/site.js';
+import { fmt } from '../lib/motion.js';
 
+/* Copy and values from sabiride.net/about */
 const VALUES = [
-  { icon: NairaIcon, title: 'Fair on both sides', text: 'Riders name their fare. Drivers keep all of it and pay a small daily fee instead of a cut of every trip.' },
-  { icon: ShieldIcon, title: 'Safety you can see', text: 'Every driver is checked before their first trip, and any ride can be streamed live to the people you trust.' },
-  { icon: StarIcon, title: 'Respect, both ways', text: 'Riders and drivers rate each other after every trip, so good behaviour is noticed on both sides of the car.' },
-  { icon: PinIcon, title: 'Built here', text: 'Sabi Ride is made in Abuja by people who use these roads every day.' },
+  { icon: TrendIcon, title: 'Innovate continuously', text: 'We invest in modern technology, like live trip streaming and fare offers, to make every trip better.' },
+  { icon: ShieldIcon, title: 'Prioritise comfort and safety', text: 'Verified drivers, live-streamed trips and ratings on every ride.' },
+  { icon: SplitIcon, title: 'Champion sustainability', text: 'Shared and group rides mean more people moving in fewer cars.' },
+  { icon: StarIcon, title: 'Deliver exceptional service', text: 'From booking to drop-off, every step should feel easy.' },
+];
+
+const FOR_RIDERS = [
+  'Offer the fare that works for you',
+  'Ride with drivers verified by licence, NIN and vehicle documents',
+  'Live-stream your trip to the people you trust',
+  'Share rides or book a group ride',
+];
+
+const FOR_DRIVERS = [
+  `Pay a daily fee as low as ₦${fmt(DAILY_FEE)} and keep 100% of your earnings`,
+  'Get paid daily',
+  'Go online and offline whenever you want',
+  'Drive with your car or deliver as a dispatch rider',
 ];
 
 export default function About() {
@@ -17,22 +34,31 @@ export default function About() {
   return (
     <>
       <PageHero
+        media={<AboutPhoto />}
         kicker="About Sabi Ride"
-        title={<>Made in Abuja,<br />for how Nigeria moves.</>}
-        lede="We built Sabi Ride so getting around feels fair, safe and simple: you set the price, you know your driver, and the people who care can ride along."
+        title={<>Driven by safety,<br />fueled by convenience.</>}
+        lede="We're building a safer, fairer way to move around Nigerian cities, for the riders who travel with us and the drivers who power every trip."
       />
 
       <section className="section">
         <div className="wrap split">
           <div>
-            <span className="kicker">Why we exist</span>
-            <h2 className="h2">Anywhere wey you dey go, we sabi am.</h2>
+            <span className="kicker">Our story</span>
+            <h2 className="h2">Made in Abuja for Nigerian cities.</h2>
           </div>
           <div className="prose">
-            <p>Most ride apps decide the price for you and take a large share from the driver. We think both sides deserve better.</p>
-            <p>On Sabi Ride, riders offer the fare they want to pay and drivers choose the trips that work for them. Drivers keep every naira of the fare, pay a small daily fee, and get paid out daily.</p>
-            <p>Safety is part of every trip, not an extra. Drivers are verified with their licence, NIN and vehicle documents before they drive, and any ride can be streamed live.</p>
+            <p>We started with a simple idea: build a transportation app that fits the way Nigerians actually move.</p>
+            <p>Sabi Ride is a social ride-hailing and ride-sharing platform built around convenience, safety and efficiency for riders and drivers. Riders offer their own fare, drivers keep 100% of what they earn, and any trip can be streamed live.</p>
+            <p><b className="prose-strong">Our promise:</b> every journey with Sabi Ride should feel safe, fair and easy, whether you're riding across town, sending a package or driving to earn.</p>
           </div>
+        </div>
+      </section>
+
+      <section className="section section-night">
+        <div className="wrap">
+          <span className="kicker kicker-cyan">Our mission</span>
+          <p className="mission">To offer unparalleled transportation services that exceed our customers' expectations, combining innovative technology with exceptional service.</p>
+          <Stats className="stats stats-flush" />
         </div>
       </section>
 
@@ -40,7 +66,7 @@ export default function About() {
         <div className="wrap">
           <div className="section-head">
             <span className="kicker">What we stand for</span>
-            <h2 className="h2">Four promises.</h2>
+            <h2 className="h2">Four values.</h2>
           </div>
           <div className="value-grid">
             {VALUES.map(({ icon: Icon, title, text }) => (
@@ -54,15 +80,24 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section-night">
-        <div className="wrap">
-          <span className="kicker kicker-cyan">Sabi Ride so far</span>
-          <h2 className="h2">Growing one trip at a time.</h2>
-          <Stats className="stats stats-flush" />
+      <section className="section">
+        <div className="wrap audience-grid">
+          <article className="audience-card">
+            <span className="kicker">For riders</span>
+            <h3>Move on your terms.</h3>
+            <ul className="audience-list">{FOR_RIDERS.map((t) => <li key={t}><span className="tick"><CheckIcon /></span>{t}</li>)}</ul>
+            <Link to="/how-it-works" className="text-link">How it works <ArrowIcon /></Link>
+          </article>
+          <article className="audience-card audience-dark">
+            <span className="kicker kicker-cyan">For drivers</span>
+            <h3>Drive more, earn more.</h3>
+            <ul className="audience-list">{FOR_DRIVERS.map((t) => <li key={t}><span className="tick"><CheckIcon /></span>{t}</li>)}</ul>
+            <Link to="/drive" className="text-link text-link-cyan">Drive with us <ArrowIcon /></Link>
+          </article>
         </div>
       </section>
 
-      <section className="section" id="contact">
+      <section className="section section-paper" id="contact">
         <div className="wrap split">
           <div>
             <span className="kicker">Contact</span>
@@ -73,7 +108,6 @@ export default function About() {
             <a href={`mailto:${CONTACT.email}`}><span className="icon-chip"><MailIcon /></span><div><small>Email</small><b>{CONTACT.email}</b></div></a>
             <a href={CONTACT.phoneHref}><span className="icon-chip"><PhoneIcon /></span><div><small>Phone</small><b>{CONTACT.phone}</b></div></a>
             <div><span className="icon-chip"><PinIcon /></span><div><small>Office</small><b>{CONTACT.city}</b></div></div>
-            <Link to="/drive" className="text-link">Want to drive with us? <ArrowIcon /></Link>
           </div>
         </div>
       </section>

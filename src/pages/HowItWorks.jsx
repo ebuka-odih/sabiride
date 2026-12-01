@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero.jsx';
+import { OfferStack } from '../components/HeroMedia.jsx';
 import { RidesTile } from '../components/home/Tiles.jsx';
 import { Faq, FinalCta, Journey } from '../components/home/Sections.jsx';
 import { ArrowIcon, NairaIcon, ShieldIcon, VideoIcon } from '../components/Icons.jsx';
@@ -24,6 +25,7 @@ export default function HowItWorks() {
   return (
     <>
       <PageHero
+        media={<OfferStack />}
         kicker="How it works"
         title={<>Your fare. Your driver.<br />Your trip.</>}
         lede="Sabi Ride works differently from other ride apps: you make the offer, a verified driver accepts, and you can stream the ride live."
