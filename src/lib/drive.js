@@ -29,3 +29,15 @@ export function driveBetween(from, to, ms, signal, place, onTick) {
     requestAnimationFrame(frame);
   });
 }
+
+/** Same as placeAlong, for an SVG <g> inside the path's own <svg> (stays aligned when the SVG scales). */
+export function placeAlongSvg(path, g, dist) {
+  const total = path.getTotalLength();
+  const d = Math.max(0, Math.min(total, dist));
+  const p = path.getPointAtLength(d);
+  const ahead = path.getPointAtLength(Math.min(total, d + 1.5));
+  const behind = path.getPointAtLength(Math.max(0, d - 1.5));
+  const angle = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * (180 / Math.PI);
+  g.setAttribute('transform', `translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${angle.toFixed(1)})`);
+  return d;
+}

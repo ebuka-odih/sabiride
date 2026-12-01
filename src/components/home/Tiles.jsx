@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { BoxIcon, CarSimpleIcon } from '../Icons.jsx';
+import { Link } from 'react-router-dom';
+import { ArrowIcon, BoxIcon, CarSimpleIcon } from '../Icons.jsx';
 import { animateNumber, fmt, prefersReducedMotion, rangePct, sleep, useInView, useLoop } from '../../lib/motion.js';
 import { DAILY_FEE } from '../../lib/site.js';
 
@@ -334,13 +335,16 @@ export function CommissionTile() {
 }
 
 /* ---------- The whole bento ---------- */
-export default function Moves({ id = 'moves', kicker = 'Everything in one app', title = <>Pick how you<br />want to move.</>, lede = 'Ride alone, bring the crew, split the cost or send a package. Each one below is playing just as it works in the app.' }) {
+export default function Moves({ id = 'moves', kicker = 'Everything in one app', title = <>Pick how you<br />want to move.</>, lede = 'Ride alone, bring the crew, split the cost or send a package. Each one below is playing just as it works in the app.', more }) {
   return (
     <section className="moves" id={id}>
       <div className="wrap">
         <div className="moves-head">
           <div><span className="kicker">{kicker}</span><h2 className="h2">{title}</h2></div>
-          <p className="lede">{lede}</p>
+          <div>
+            <p className="lede">{lede}</p>
+            {more && <Link to={more.to} className="text-link section-more">{more.label} <ArrowIcon /></Link>}
+          </div>
         </div>
         <div className="bento">
           <RidesTile />

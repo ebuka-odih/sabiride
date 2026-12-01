@@ -2,25 +2,25 @@ import { useState } from 'react';
 import { AppleIcon, PlayIcon } from './Icons.jsx';
 import { APP_STORE_URL, PLAY_STORE_URL, useDevice } from '../lib/device.js';
 
-/** App Store + Google Play buttons. On a phone, only the matching store shows. */
+/**
+ * App Store + Google Play buttons. Both always show, on every device;
+ * on a phone, the visitor's own store comes first.
+ */
 export function StoreButtons({ className = 'hero-actions', style }) {
-  const { isiOS, isAndroid } = useDevice();
-  return (
-    <div className={className} style={style}>
-      {!isAndroid && (
-        <a className="store" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
-          <AppleIcon />
-          <span><small>Download on the</small><b>App Store</b></span>
-        </a>
-      )}
-      {!isiOS && (
-        <a className="store" href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
-          <PlayIcon />
-          <span><small>Get it on</small><b>Google Play</b></span>
-        </a>
-      )}
-    </div>
+  const { isAndroid } = useDevice();
+  const apple = (
+    <a key="apple" className="store" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
+      <AppleIcon />
+      <span><small>Download on the</small><b>App Store</b></span>
+    </a>
   );
+  const google = (
+    <a key="google" className="store" href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+      <PlayIcon />
+      <span><small>Get it on</small><b>Google Play</b></span>
+    </a>
+  );
+  return <div className={className} style={style}>{isAndroid ? [google, apple] : [apple, google]}</div>;
 }
 
 /** QR code for desktop visitors; hidden on phones and if the image fails. */

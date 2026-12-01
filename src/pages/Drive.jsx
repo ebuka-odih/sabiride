@@ -26,7 +26,7 @@ const DRIVER_FAQ = [
 ];
 
 export default function Drive() {
-  usePageTitle('Drive or deliver');
+  usePageTitle('Drive or deliver', 'Drive or deliver with Sabi Ride. No commission: pay a daily fee as low as ₦900, keep 100% of your earnings and get paid daily.');
   return (
     <>
       <PageHero

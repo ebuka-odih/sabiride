@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import TopCar from '../TopCar.jsx';
 import { driveBetween, placeAlong } from '../../lib/drive.js';
-import { CardIcon, ClockIcon, NairaIcon, PinIcon, ShieldIcon, StarIcon, TrendIcon, VideoIcon } from '../Icons.jsx';
+import { ArrowIcon, CardIcon, ClockIcon, NairaIcon, PinIcon, ShieldIcon, StarIcon, TrendIcon, VideoIcon } from '../Icons.jsx';
 import { QrDownload, StoreButtons } from '../StoreButtons.jsx';
 import { fmt, rangePct, useCountUp, useInView, useLoop } from '../../lib/motion.js';
 import { DAILY_FEE, DRIVER_DOCS, STATS } from '../../lib/site.js';
@@ -67,6 +67,7 @@ export function Journey({
   title = 'From your door to theirs in four steps.',
   lede = "No surge surprises. You see the route, you set the price, and you know who's driving before they arrive.",
   id = 'journey',
+  more,
 }) {
   const ref = useRef(null);
   const seen = useInView(ref, { threshold: 0.35, once: true });
@@ -75,7 +76,10 @@ export function Journey({
       <div className="wrap">
         <div className="jhead">
           <h2 className="h2">{title}</h2>
-          <p className="lede">{lede}</p>
+          <div>
+            <p className="lede">{lede}</p>
+            {more && <Link to={more.to} className="text-link section-more">{more.label} <ArrowIcon /></Link>}
+          </div>
         </div>
         <div className={`jtrack jtrack-${steps.length}`}>
           <div className="jline"><i /><TopCar className="jcar" color="var(--blue)" lights /></div>
@@ -89,7 +93,7 @@ export function Journey({
 }
 
 /* ---------- Safety ---------- */
-export function Safety() {
+export function Safety({ more }) {
   const [imgOk, setImgOk] = useState(true);
   return (
     <section className="safety" id="safety">
@@ -113,6 +117,7 @@ export function Safety() {
             <div><ShieldIcon w={1.8} /><div><h3>Verified drivers</h3><p>Licence, NIN and vehicle documents are checked before anyone drives.</p></div></div>
             <div><StarIcon w={1.8} /><div><h3>Ratings both ways</h3><p>Riders and drivers rate each other after every trip.</p></div></div>
           </div>
+          {more && <Link to={more.to} className="text-link section-more">{more.label} <ArrowIcon /></Link>}
         </div>
       </div>
     </section>
@@ -205,6 +210,7 @@ export function Faq({ items = HOME_FAQ, title = <>Questions,<br />answered.</>, 
           {items.map((f) => (
             <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
           ))}
+          <p className="faq-more">Still have a question? <Link to="/about#contact">Contact the team</Link></p>
         </div>
       </div>
     </section>

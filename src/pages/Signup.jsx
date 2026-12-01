@@ -42,7 +42,7 @@ function Field({ label, name, error, children, optional }) {
 }
 
 export default function Signup() {
-  usePageTitle('Sign up');
+  usePageTitle('Sign up', 'Join Sabi Ride as a rider, driver or dispatch rider. It takes about 2 minutes.');
   const [params, setParams] = useSearchParams();
   const initialRole = ROLES.some((r) => r.id === params.get('role')) ? params.get('role') : 'rider';
   const [role, setRole] = useState(initialRole);

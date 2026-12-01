@@ -22,7 +22,7 @@ const SAFETY_FAQ = [
 ];
 
 export default function SafetyPage() {
-  usePageTitle('Safety');
+  usePageTitle('Safety', 'Verified drivers, live trip streaming and ratings both ways. How Sabi Ride keeps riders and drivers safe.');
   return (
     <>
       <PageHero

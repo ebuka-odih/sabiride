@@ -30,7 +30,7 @@ const FOR_DRIVERS = [
 ];
 
 export default function About() {
-  usePageTitle('About us');
+  usePageTitle('About us', "Sabi Ride is a social ride-hailing and ride-sharing platform made in Abuja, built around convenience, safety and efficiency.");
   return (
     <>
       <PageHero

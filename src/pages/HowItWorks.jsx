@@ -21,7 +21,7 @@ const RIDER_FAQ = [
 ];
 
 export default function HowItWorks() {
-  usePageTitle('How it works');
+  usePageTitle('How it works', 'Set your trip, offer your fare, meet a verified driver and stream the ride live. How a Sabi Ride trip works.');
   return (
     <>
       <PageHero

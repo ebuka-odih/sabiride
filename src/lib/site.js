@@ -14,6 +14,7 @@ export const SOCIALS = [
 
 export const NAV_LINKS = [
   { to: '/services', label: 'Services' },
+  { to: '/products', label: 'Products' },
   { to: '/how-it-works', label: 'How it works' },
   { to: '/safety', label: 'Safety' },
   { to: '/drive', label: 'Drive with us' },

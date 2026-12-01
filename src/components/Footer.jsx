@@ -28,13 +28,15 @@ export default function Footer() {
             <Link to="/services#svc-dispatch">Dispatch</Link>
             <Link to="/services#svc-food">Food delivery</Link>
             <Link to="/services#svc-groceries">Groceries</Link>
-            <a href="https://sabicash.sabiride.net" target="_blank" rel="noopener noreferrer">Sabi Cash</a>
+            <Link to="/products">Our products</Link>
+            <Link to="/products#sabi-cash-detail">Sabi Cash</Link>
           </div>
           <div>
             <h6>Company</h6>
             <Link to="/about">About us</Link>
             <Link to="/blog">News and updates</Link>
             <Link to="/drive">Drive or deliver</Link>
+            <Link to="/about#contact">Contact</Link>
             <Link to="/signup">Sign up</Link>
           </div>
           <div>

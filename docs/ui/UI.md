@@ -9,3 +9,4 @@ Plain CSS, not Tailwind. `src/styles/global.css` is the stylesheet from the orig
 - **Inline `style`** is allowed only for values that change at runtime or are per-element data: map pin coordinates, `offset-path` routes, animated `offset-distance`, progress-bar widths and the range-input `--p` fill.
 - **Status colours** (`#DCFCE7`/`#15803D` success, `#DC2626`/`#B91C1C` error, `#FEF3C7`/`#92400E` draft note) match the original's "Offer accepted" and LIVE badges.
 - **Car illustration** (`TopCar.jsx`): tyre, glass, headlight and tail-light colours, the muted traffic-car colours in the hero, and the star-rating gold are illustration colours, not UI tokens.
+- **Illustrations** (`Illustrations.jsx`): flat scenes for the Products page use fixed illustration colours (sky, buildings, tyres, glass). Product imagery uses object illustrations, not stock photos of people.

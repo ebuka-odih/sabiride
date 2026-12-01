@@ -6,6 +6,7 @@ import { FinalCta, Journey } from '../components/home/Sections.jsx';
 import { ArrowIcon, BagIcon, BowlIcon, BoxIcon, CarSimpleIcon, NairaIcon, ShieldIcon, SplitIcon, StarIcon, VideoIcon, WalletIcon } from '../components/Icons.jsx';
 import { StoreButtons } from '../components/StoreButtons.jsx';
 import { usePageTitle } from '../components/Layout.jsx';
+import { GetAppLink } from '../components/Nav.jsx';
 
 /* Service list as described on sabiride.net/services */
 const SERVICES = [
@@ -31,7 +32,7 @@ const GET_STARTED = [
 ];
 
 export default function Services() {
-  usePageTitle('Services');
+  usePageTitle('Services', 'Ride hailing, ride sharing, VIP rides, dispatch, food delivery and groceries. One app for every trip across Nigerian cities.');
   return (
     <>
       <PageHero
@@ -52,6 +53,7 @@ export default function Services() {
                 <h3>{title}</h3>
                 <p>{text}</p>
                 <ul className="ticks">{points.map((p) => <li key={p}>{p}</li>)}</ul>
+                <GetAppLink className="text-link svc-cta">Book in the app <ArrowIcon /></GetAppLink>
               </article>
             ))}
           </div>

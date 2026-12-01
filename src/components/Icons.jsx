@@ -104,3 +104,25 @@ export const SocialIcon = ({ name }) => {
       return null;
   }
 };
+
+export const BoltIcon = ({ w = 2, ...p }) => (
+  <svg viewBox="0 0 24 24" {...stroke(w)} strokeLinejoin="round" {...p}><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" /></svg>
+);
+export const PlugIcon = ({ w = 2, ...p }) => (
+  <svg viewBox="0 0 24 24" {...stroke(w)} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7zM12 17v5" /></svg>
+);
+export const WrenchIcon = ({ w = 2, ...p }) => (
+  <svg viewBox="0 0 24 24" {...stroke(w)} strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.5-.5-.5-2.5 2.5-2.5z" /></svg>
+);
+export const ChartIcon = ({ w = 2, ...p }) => (
+  <svg viewBox="0 0 24 24" {...stroke(w)} strokeLinecap="round" {...p}><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
+);
+export const SparkIcon = ({ w = 2, ...p }) => (
+  <svg viewBox="0 0 24 24" {...stroke(w)} strokeLinejoin="round" {...p}><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" /></svg>
+);
+export const ChatIcon = ({ w = 2, ...p }) => (
+  <svg viewBox="0 0 24 24" {...stroke(w)} strokeLinejoin="round" {...p}><path d="M4 5h16v11H9l-5 4V5z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+);
+export const RouteIcon = ({ w = 2, ...p }) => (
+  <svg viewBox="0 0 24 24" {...stroke(w)} strokeLinecap="round" strokeLinejoin="round" {...p}><circle cx="6" cy="19" r="2" /><circle cx="18" cy="5" r="2" /><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7" /></svg>
+);

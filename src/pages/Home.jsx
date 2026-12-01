@@ -9,9 +9,9 @@ export default function Home() {
     <>
       <Hero />
       <Band />
-      <Moves />
-      <Journey />
-      <Safety />
+      <Moves more={{ to: '/services', label: 'See all six services' }} />
+      <Journey more={{ to: '/how-it-works', label: 'How it works in detail' }} />
+      <Safety more={{ to: '/safety', label: 'More on safety' }} />
       <DriveSection />
       <Faq />
       <FinalCta />
