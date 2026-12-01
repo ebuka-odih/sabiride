@@ -14,37 +14,25 @@ export function GetAppLink({ className, style, children = 'Get the app', onClick
   return <Link className={className} style={style} to="/#get" onClick={onClick}>{children}</Link>;
 }
 
-function useScrollSpy(pathname) {
+function useSolidOnScroll() {
   const [solid, setSolid] = useState(false);
-  const [activeHash, setActiveHash] = useState(null);
   useEffect(() => {
-    const onScroll = () => {
-      setSolid(window.scrollY > 30);
-      if (pathname !== '/') { setActiveHash(null); return; }
-      let cur = null;
-      NAV_LINKS.forEach(({ to }) => {
-        const i = to.indexOf('#');
-        if (i < 0) return;
-        const el = document.getElementById(to.slice(i + 1));
-        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) cur = to;
-      });
-      setActiveHash(cur);
-    };
+    const onScroll = () => setSolid(window.scrollY > 30);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [pathname]);
-  return { solid, activeHash };
+  }, []);
+  return solid;
 }
 
 export default function Nav() {
   const { pathname } = useLocation();
-  const { solid, activeHash } = useScrollSpy(pathname);
+  const solid = useSolidOnScroll();
   const [open, setOpen] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const isActive = (to) => (to.includes('#') ? to === activeHash : pathname.startsWith(to));
+  const isActive = (to) => pathname === to || pathname.startsWith(`${to}/`);
   const close = () => setOpen(false);
 
   return (
@@ -72,7 +60,6 @@ export default function Nav() {
       </header>
       <div className={`drawer${open ? ' open' : ''}`}>
         {NAV_LINKS.map((l) => <Link key={l.to} to={l.to} onClick={close}>{l.label}</Link>)}
-        <Link to="/blog" onClick={close}>News and updates</Link>
         <GetAppLink onClick={close} />
       </div>
     </>

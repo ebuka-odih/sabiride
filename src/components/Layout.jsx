@@ -23,7 +23,32 @@ function ScrollManager() {
   return null;
 }
 
+/**
+ * Fades each page section up the first time it scrolls into view.
+ * Runs after the route's page has rendered (child effects run first).
+ */
+function useScrollReveal(key) {
+  useEffect(() => {
+    const els = [...document.querySelectorAll('main > *:not(.hero), body > #root footer')];
+    els.forEach((el) => {
+      el.classList.remove('in');
+      el.classList.add('reveal');
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [key]);
+}
+
 export default function Layout() {
+  const { pathname } = useLocation();
+  useScrollReveal(pathname);
   return (
     <>
       <ScrollManager />

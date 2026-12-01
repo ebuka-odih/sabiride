@@ -7,6 +7,63 @@
 
 [id]{scroll-margin-top:90px}
 
+/* scroll reveal: sections fade up the first time they enter the viewport */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- cars ---------- */
+.top-car{position:absolute;left:0;top:0;width:36px;height:20px;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(3,60,89,.35));transition:opacity .5s}
+.top-car svg{display:block;width:100%;height:100%;overflow:visible}
+.top-car.lights::after{content:"";position:absolute;left:94%;top:50%;width:42px;height:30px;margin-top:-15px;background:radial-gradient(ellipse at 0% 50%,rgba(253,230,138,.65),rgba(253,230,138,0) 70%);clip-path:polygon(0 32%,100% 0,100% 100%,0 68%);opacity:.9}
+
+/* hero phone: the driver's car, traffic, route preview and trail */
+.hero-car{z-index:4}
+.hero-car.lights::after{opacity:0;transition:opacity .4s}
+.phone[data-s="3"] .hero-car::after,.phone[data-s="4"] .hero-car::after{opacity:.9}
+.traffic{width:30px;height:16px;opacity:.9;z-index:2}
+.traffic::after{display:none}
+.traffic-v{animation:trafficV 9s linear infinite}
+.traffic-h{animation:trafficH 7s linear infinite -2s}
+.traffic-h2{animation:trafficV2 12s linear infinite -5s}
+@keyframes trafficV{from{transform:translate(120px,-30px) translate(-50%,-50%) rotate(90deg)}to{transform:translate(120px,670px) translate(-50%,-50%) rotate(90deg)}}
+@keyframes trafficV2{from{transform:translate(60px,670px) translate(-50%,-50%) rotate(-90deg)}to{transform:translate(60px,-30px) translate(-50%,-50%) rotate(-90deg)}}
+@keyframes trafficH{0%{transform:translate(-30px,240px) translate(-50%,-50%);opacity:.9}75%{opacity:.9}100%{transform:translate(150px,240px) translate(-50%,-50%);opacity:0}}
+.phone[data-s] .route-bg{transition:opacity .5s}
+.phone[data-s="0"] .route-bg{opacity:0}
+.route-preview{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 9;opacity:0;transition:opacity .5s}
+.phone[data-s]:not([data-s="0"]) .route-preview{opacity:.8}
+.route-trail{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.phone[data-s="5"] .pin-b{transform:scale(1)}
+.phone[data-s] .h-sheet{transition:min-height .5s var(--ease)}
+.phone[data-s="3"] .h-sheet{min-height:150px}
+.phone[data-s="4"] .h-sheet{min-height:170px}
+.phone[data-s="5"] .h-sheet{min-height:190px}
+.trip-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.trip-head h5{font-size:17px!important}
+.trip-head b{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.03em;color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums}
+.trip-bar{height:6px;border-radius:6px;background:var(--line);margin:14px 0 8px;overflow:hidden}
+.trip-bar i{display:block;height:100%;border-radius:6px;background:var(--blue);transform:scaleX(0);transform-origin:left}
+.trip-ends{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mute)}
+.arrived-h{margin-top:10px;font-size:17px!important}
+.rate-stars{display:flex;gap:6px;margin-top:8px;font-size:26px;line-height:1;color:var(--line)}
+.rate-stars span{display:inline-block;transition:color .2s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.rate-stars span.on{color:#F5B301;transform:scale(1.15)}
+
+/* final phone */
+.arrive-car{z-index:4}
+
+/* trust band road: car drives across as you scroll */
+.band-road{position:relative;flex:1;height:30px;margin-top:22px;border-radius:8px;background:rgba(255,255,255,.05);overflow:hidden}
+.band-road::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 18px,transparent 18px 36px)}
+.band-car{top:50%;width:34px;height:18px;will-change:transform}
+
+/* journey: car drives along the step line */
+.jcar{top:50%;left:0;transform:translate(-50%,-50%);z-index:2;transition:left 2.2s var(--ease)}
+.journey.in .jcar{left:100%}
+
+/* a single feature tile shown on its own (How it works, Safety) */
+.bento-solo .tile{grid-column:1/-1;grid-row:auto}
+
 /* moved out of inline styles */
 .f-first{margin-top:20px}
 .dock .btn{padding:11px 18px;font-size:14px}

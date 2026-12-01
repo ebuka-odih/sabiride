@@ -1,20 +1,55 @@
-import { useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CarSimpleIcon, CardIcon, ClockIcon, NairaIcon, PinIcon, ShieldIcon, StarIcon, TrendIcon, VideoIcon } from '../Icons.jsx';
+import TopCar from '../TopCar.jsx';
+import { driveBetween, placeAlong } from '../../lib/drive.js';
+import { CardIcon, ClockIcon, NairaIcon, PinIcon, ShieldIcon, StarIcon, TrendIcon, VideoIcon } from '../Icons.jsx';
 import { QrDownload, StoreButtons } from '../StoreButtons.jsx';
-import { fmt, rangePct, useCountUp, useInView } from '../../lib/motion.js';
+import { fmt, rangePct, useCountUp, useInView, useLoop } from '../../lib/motion.js';
 import { DAILY_FEE, DRIVER_DOCS, STATS } from '../../lib/site.js';
 
 /* ---------- Trust band ---------- */
+
+/** A road under the band; the car drives across as the band scrolls through the viewport. */
+function BandRoad() {
+  const roadRef = useRef(null);
+  const carRef = useRef(null);
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const road = roadRef.current;
+      if (!road || !carRef.current) return;
+      const r = road.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, 1 - (r.top + r.height) / (window.innerHeight + r.height)));
+      carRef.current.style.transform = `translate(${-40 + p * (road.clientWidth + 80)}px, -50%)`;
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+  return (
+    <div className="band-road" ref={roadRef} aria-hidden="true">
+      <TopCar ref={carRef} className="band-car" color="var(--blue)" lights />
+    </div>
+  );
+}
+
 export function Band() {
   return (
     <div className="band">
       <div className="wrap">
-        <Link to="/#safety"><ShieldIcon />Every driver checked with NIN and licence</Link>
-        <Link to="/#moves"><VideoIcon />Live-stream any trip</Link>
-        <Link to="/#moves"><NairaIcon />You set the fare</Link>
+        <Link to="/safety"><ShieldIcon />Every driver checked with NIN and licence</Link>
+        <Link to="/safety#live"><VideoIcon />Live-stream any trip</Link>
+        <Link to="/how-it-works"><NairaIcon />You set the fare</Link>
         <Link to="/about"><PinIcon />Made in Abuja</Link>
       </div>
+      <div className="wrap"><BandRoad /></div>
     </div>
   );
 }
@@ -43,7 +78,7 @@ export function Journey({
           <p className="lede">{lede}</p>
         </div>
         <div className="jtrack">
-          <div className="jline"><i /></div>
+          <div className="jline"><i /><TopCar className="jcar" color="var(--blue)" lights /></div>
           {steps.map((s, i) => (
             <div className="jstep" key={s.title}><div className="n">{i + 1}</div><h3>{s.title}</h3><p>{s.text}</p></div>
           ))}
@@ -187,7 +222,30 @@ export function Stats({ className = 'stats' }) {
 }
 
 /* ---------- Final CTA ---------- */
+const ARRIVE_DRIVE = 'M240 112 V226 Q240 240 226 240 H134 Q120 240 120 254 V280';
+
 export function FinalCta({ showStats = true }) {
+  const arrivePathRef = useRef(null);
+  const arriveCarRef = useRef(null);
+  const phoneVisible = useInView(arrivePathRef);
+
+  useLayoutEffect(() => {
+    placeAlong(arrivePathRef.current, arriveCarRef.current, 0);
+  }, []);
+
+  useLoop(phoneVisible, async (wait, signal) => {
+    const path = arrivePathRef.current;
+    const car = arriveCarRef.current;
+    const total = path.getTotalLength();
+    car.style.opacity = '1';
+    placeAlong(path, car, 0);
+    await wait(500);
+    await driveBetween(0, total, 4200, signal, (d) => placeAlong(path, car, d));
+    await wait(2200);
+    car.style.opacity = '0';
+    await wait(500);
+  });
+
   return (
     <section className={`final${showStats ? '' : ' final-short'}`} id="get">
       <div className="wrap">
@@ -208,10 +266,11 @@ export function FinalCta({ showStats = true }) {
                     <g className="roads"><path d="M0 240 H300 M0 360 H300 M120 0 V640 M170 0 V640" strokeWidth="12" /><path d="M60 0 V640 M240 0 V640 M0 130 H300" strokeWidth="6" /></g>
                     <path className="route-bg" d="M240 130 V240 H120 V300" />
                     <path d="M240 130 V240 H120 V300" fill="none" stroke="var(--blue)" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+                    <path ref={arrivePathRef} d={ARRIVE_DRIVE} fill="none" stroke="none" />
                   </svg>
                   <div className="pulse" style={{ left: 120, top: 300 }} />
                   <div className="pin-a" style={{ left: 120, top: 300 }} />
-                  <div className="car-dot" style={{ offsetPath: "path('M240 130 V240 H140')", offsetRotate: '0deg' }}><CarSimpleIcon /></div>
+                  <TopCar ref={arriveCarRef} className="arrive-car" lights />
                 </div>
                 <div className="h-sheet arrive-sheet">
                   <div className="panel on">
