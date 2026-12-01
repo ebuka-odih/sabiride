@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sabi Ride: Anywhere wey you dey go, we sabi am</title>
+<meta name="description" content="Offer your own fare, ride with verified drivers and live-stream your trip. Rides, dispatch, group and shared rides across Nigeria.">
+<meta name="theme-color" content="#0088CD">
+<link rel="icon" href="https://www.sabiride.net/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#033C59; --deep:#022C42; --navy:#033C59; --blue:#0088CD; --cyan:#67E8F9; --paper:#F1F6FA; --white:#fff;
+  --ink:#0E2433; --mute:#5B6B78; --hair:rgba(3,60,89,.12); --green:#22C55E;
+  --display:"Bricolage Grotesque",Lato,system-ui,sans-serif;
+  --body:Lato,system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1240px,100% - 48px);margin:0 auto}
+.h-display{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.95}
+.h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,5.2vw,68px);letter-spacing:-.035em;line-height:.98}
+.kicker{font-weight:700;font-size:15px;color:var(--blue);margin-bottom:18px;display:block}
+.lede{font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--mute);max-width:52ch}
+
+/* buttons */
+.store{display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;border-radius:14px;padding:10px 20px 10px 16px;border:1px solid rgba(255,255,255,.18);transition:transform .3s var(--ease),border-color .3s}
+.store:hover{border-color:rgba(255,255,255,.5)}
+.store svg{width:24px;height:24px;flex:none}
+.store small{display:block;font-size:10.5px;opacity:.75;line-height:1.1}
+.store b{display:block;font-size:17px;line-height:1.15;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:15.5px;padding:15px 26px;border-radius:999px;transition:transform .3s var(--ease),background .3s}
+.btn:hover{opacity:.9}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-line{border:1.5px solid rgba(255,255,255,.3);color:#fff}
+.btn-line:hover{border-color:#fff}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,backdrop-filter .4s,box-shadow .4s}
+.nav.solid{background:rgba(3,60,89,.94);backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo img{height:32px}
+.logo span{font-family:var(--display);font-weight:800;font-size:24px;color:#fff}
+.nav-links{display:flex;gap:34px}
+.nav-links a{color:rgba(255,255,255,.72);font-weight:700;font-size:15px;transition:color .2s;position:relative}
+.nav-links a:hover,.nav-links a.on{color:#fff}
+.nav-links a.on::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--cyan);border-radius:2px}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-right .btn{padding:11px 20px;font-size:14.5px}
+.burger{display:none;width:44px;height:44px;color:#fff;border-radius:12px}
+.drawer{display:none}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;background:var(--blue);color:#fff;overflow:hidden;padding:150px 0 110px}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(50px,7.4vw,108px);margin-bottom:28px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln span{display:block;transform:translateY(105%);animation:lnUp 1s var(--ease) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.12s}
+.hero h1 .ln:nth-child(3) span{animation-delay:.24s;color:var(--navy)}
+.hero .lede{color:rgba(255,255,255,.9);opacity:0;animation:fadeIn 1s .6s forwards}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px;opacity:0;animation:fadeIn 1s .8s forwards}
+.hero-steps{display:flex;gap:10px;margin-top:54px;flex-wrap:wrap;opacity:0;animation:fadeIn 1s 1s forwards}
+.hero-steps li{list-style:none;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:rgba(255,255,255,.75);padding:9px 14px 9px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);transition:color .4s,border-color .4s,background .4s}
+.hero-steps li i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:rgba(255,255,255,.18);transition:background .4s,color .4s}
+.hero-steps li.on{color:var(--navy);border-color:#fff;background:#fff}
+.hero-steps li.on i{background:var(--navy);color:#fff}
+.hero-steps li.done{color:#fff}
+.hero-steps li.done i{background:var(--navy);color:#fff}
+
+/* phone shared */
+.phone{position:relative;width:320px;height:660px;border-radius:54px;padding:10px;background:#16232D;box-shadow:0 0 0 1.5px rgba(255,255,255,.08) inset,0 50px 90px -30px rgba(3,60,89,.6)}
+.phone::before{content:"";position:absolute;top:22px;left:50%;width:96px;height:28px;margin-left:-48px;background:#05101a;border-radius:20px;z-index:20}
+.screen{position:relative;width:300px;height:640px;border-radius:44px;overflow:hidden;background:#E9F3F9;color:var(--ink)}
+.hero-phone-wrap{display:flex;justify-content:center;opacity:0;animation:phoneIn 1.2s .3s var(--ease) forwards}
+.hero-phone-wrap .phone{transform:none}
+
+/* map */
+.map{position:absolute;inset:0;background:#E7F1F7}
+.map svg{position:absolute;inset:0}
+.blocks rect{fill:#D7E7F1}
+.parks rect{fill:#CDEFD9}
+.roads path{stroke:#fff;fill:none}
+.route-bg{stroke:rgba(0,136,205,.18);stroke-width:8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.route{stroke:var(--blue);stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.4s var(--ease)}
+.pin-a,.pin-b{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.pin-a{background:var(--navy)}
+.pin-b{background:var(--blue);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.pulse{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;opacity:0}
+.pulse::before,.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--blue)}
+.car-dot{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:9px;background:var(--navy);box-shadow:0 6px 14px rgba(3,60,89,.45);display:grid;place-items:center;opacity:0;transition:opacity .4s}
+.car-dot svg{width:18px;height:18px;color:#fff}
+
+/* hero app overlay */
+.h-search{position:absolute;top:60px;left:14px;right:14px;z-index:5;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px -12px rgba(3,60,89,.35);font-size:13px}
+.h-search .r{display:flex;align-items:center;gap:10px;padding:5px 0}
+.h-search .r+.r{border-top:1px solid #EEF2F5}
+.h-search .d{width:9px;height:9px;border-radius:50%;flex:none}
+.h-search .typed{font-weight:700;color:var(--ink);min-height:1em}
+.h-search .typed::after{content:"";display:inline-block;width:1.5px;height:14px;background:var(--blue);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.h-live{position:absolute;top:150px;left:14px;z-index:5;display:flex;align-items:center;gap:6px;background:#DC2626;color:#fff;font-weight:900;font-size:11.5px;padding:6px 10px;border-radius:8px;opacity:0;transform:translateY(-6px);transition:all .5s var(--ease)}
+.h-live i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+.h-watch{position:absolute;top:150px;right:14px;z-index:5;background:rgba(3,60,89,.88);color:#fff;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .5s .2s}
+.h-sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#fff;border-radius:28px 28px 0 0;padding:12px 20px 26px;box-shadow:0 -14px 40px -16px rgba(3,60,89,.35);min-height:220px}
+.h-sheet::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:#DCE3E8;margin:0 auto 16px}
+.panel{position:absolute;left:20px;right:20px;top:32px;opacity:0;transform:translateY(12px);transition:opacity .45s,transform .5s var(--ease);pointer-events:none}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+.panel h5{font-family:var(--display);font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.panel p{font-size:13px;color:var(--mute);margin-top:2px}
+.fare{font-family:var(--display);font-weight:800;font-size:40px;color:var(--blue);letter-spacing:-.03em;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.app-btn{display:block;width:100%;text-align:center;background:var(--blue);color:#fff;font-weight:900;font-size:15px;padding:14px;border-radius:14px;margin-top:12px;transition:transform .15s,background .3s}
+.app-btn.pressed{transform:scale(.96);background:var(--navy)}
+.loadbar{height:5px;border-radius:5px;background:#E6EEF3;overflow:hidden;margin:18px 0 14px}
+.loadbar i{display:block;height:100%;width:35%;background:var(--blue);border-radius:5px;animation:loading 1.1s ease-in-out infinite}
+.mini-avs{display:flex}
+.mini-avs span{width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-left:-8px;background:#CFE3EF}
+.mini-avs span:first-child{margin-left:0}
+.drv{display:flex;align-items:center;gap:12px;margin-top:14px}
+.drv .ph{width:48px;height:48px;border-radius:50%;background:var(--navy);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;flex:none}
+.drv b{display:block;font-size:15px}
+.drv small{display:block;font-size:12.5px;color:var(--mute)}
+.drv .plate{margin-left:auto;text-align:right}
+.drv .plate b{font-size:13px;background:#F1F6FA;padding:4px 8px;border-radius:6px;letter-spacing:.04em}
+.okrow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid #EEF2F5;font-size:13.5px}
+.okrow b{color:var(--green)}
+.tag-ok{display:inline-flex;align-items:center;gap:6px;background:#DCFCE7;color:#15803D;font-size:12px;font-weight:900;padding:5px 10px;border-radius:999px}
+
+/* hero stages */
+.phone[data-s="1"] .route,.phone[data-s="2"] .route,.phone[data-s="3"] .route,.phone[data-s="4"] .route{stroke-dashoffset:0}
+.phone[data-s="1"] .pin-b,.phone[data-s="2"] .pin-b,.phone[data-s="3"] .pin-b,.phone[data-s="4"] .pin-b{transform:scale(1)}
+.phone[data-s="2"] .pulse{opacity:1}
+.phone[data-s="2"] .pulse::before{animation:ping 1.6s infinite}
+.phone[data-s="2"] .pulse::after{animation:ping 1.6s .8s infinite}
+.phone[data-s="3"] .car-dot,.phone[data-s="4"] .car-dot{opacity:1}
+.phone[data-s="4"] .h-live{opacity:1;transform:none}
+.phone[data-s="4"] .h-watch{opacity:1}
+
+/* ---------- BAND ---------- */
+.band{background:var(--navy);color:#fff;padding:26px 0}
+.band .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.band a{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px;color:rgba(255,255,255,.85);transition:color .2s}
+.band a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.band svg{width:22px;height:22px;color:var(--cyan);flex:none}
+
+/* ---------- BENTO ---------- */
+.moves{background:var(--paper);padding:130px 0}
+.moves-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:56px}
+.moves-head .h2{color:var(--navy)}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(0,auto);gap:18px}
+.tile{position:relative;border-radius:30px;overflow:hidden;background:#fff;padding:30px;display:flex;flex-direction:column;min-height:320px;border:1px solid var(--hair)}
+.tile h3{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.025em;color:var(--navy);line-height:1.05}
+.tile .d{color:var(--mute);margin-top:8px;font-size:15.5px;max-width:36ch}
+.tile .stage{position:relative;flex:1;margin-top:24px;min-height:170px}
+.t-rides{grid-column:span 7;grid-row:span 2;background:#fff}
+.t-live{grid-column:span 5;grid-row:span 2;background:var(--night);color:#fff;border-color:transparent}
+.t-live h3{color:#fff}.t-live .d{color:rgba(255,255,255,.65)}
+.t-dispatch,.t-group,.t-shared{grid-column:span 4}
+.t-comm{grid-column:span 12;background:#fff;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center;min-height:0}
+.t-comm h3{font-size:clamp(28px,3.4vw,44px)}
+.t-comm .d{max-width:44ch}
+.bento-nav{display:none;align-items:center;justify-content:space-between;margin-top:22px}
+.dots{display:flex;gap:6px}
+.dots button{width:7px;height:7px;border-radius:7px;background:#C5D3DD;padding:0;transition:width .35s var(--ease),background .35s}
+.dots button.on{width:22px;background:var(--navy)}
+.bento-count{font-size:14px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* rides tile */
+.rides-ui{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;height:100%}
+.rmap{position:relative;border-radius:22px;overflow:hidden;background:#E7F1F7;min-height:330px}
+.rmap svg{position:absolute;inset:0;width:100%;height:100%}
+.rpanel{display:flex;flex-direction:column;justify-content:center}
+.rpanel .lbl{font-size:13.5px;color:var(--mute);font-weight:700}
+.rfare{font-family:var(--display);font-weight:800;font-size:56px;color:var(--navy);letter-spacing:-.04em;line-height:1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.rhint{font-size:13px;color:var(--mute)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--blue) var(--p,40%),#E2EAF0 var(--p,40%));margin:22px 0 18px;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:7px solid var(--blue);box-shadow:0 4px 14px rgba(0,136,205,.45)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:7px solid var(--blue)}
+.rstate{position:relative;min-height:118px}
+.rstate > div{position:absolute;inset:0;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .45s var(--ease);pointer-events:none}
+.rides-ui[data-st="idle"] .st-idle,.rides-ui[data-st="search"] .st-search,.rides-ui[data-st="found"] .st-found{opacity:1;transform:none;pointer-events:auto}
+.find-btn{width:100%;background:var(--blue);color:#fff;font-weight:900;font-size:16px;padding:16px;border-radius:16px;transition:transform .15s,background .3s}
+.find-btn:hover{background:#0079B8}
+.find-btn.pressed{transform:scale(.97)}
+.st-search p{font-weight:700;color:var(--navy);font-size:15px}
+.st-search small{color:var(--mute);font-size:13px}
+.rmap .pulse{opacity:0}
+.rides-ui[data-st="search"] .rmap .pulse{opacity:1}
+.rides-ui[data-st="search"] .rmap .pulse::before{animation:ping 1.6s infinite}
+.rides-ui[data-st="search"] .rmap .pulse::after{animation:ping 1.6s .8s infinite}
+.rmap .near{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:7px;background:var(--navy);opacity:.85;display:grid;place-items:center;transition:all 1.2s var(--ease)}
+.rmap .near svg{width:14px;height:14px;color:#fff}
+.rides-ui[data-st="found"] .near.pick{left:22%!important;top:76%!important;background:var(--blue);transform:scale(1.25)}
+
+/* live tile */
+.feed{position:relative;flex:1;margin-top:24px;border-radius:22px;overflow:hidden;background:#022C42;min-height:360px}
+.feed .sky{position:absolute;inset:0 0 55% 0;background:#044A6E}
+.feed .lights{position:absolute;left:0;right:0;top:38%;height:30px;display:flex;gap:26px;padding-left:10px;animation:lights 6s linear infinite}
+.feed .lights i{width:6px;height:6px;border-radius:50%;background:#FBBF24;box-shadow:0 0 12px #FBBF24;flex:none;opacity:.8}
+.feed .road{position:absolute;left:0;right:0;bottom:0;height:58%;background:#033C59;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)}
+.feed .road::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);background:repeating-linear-gradient(180deg,#E5E7EB 0 34px,transparent 34px 70px);animation:dash .6s linear infinite}
+.feed .dash{position:absolute;left:14px;right:14px;bottom:14px;height:56px;border-radius:14px;background:rgba(255,255,255,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:13px}
+.feed .dash b{display:block;font-size:14px}
+.feed .dash small{color:rgba(255,255,255,.6)}
+.rec{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:7px;background:#DC2626;font-weight:900;font-size:12px;padding:6px 11px;border-radius:8px}
+.rec i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+.viewers{position:absolute;top:14px;right:14px;display:grid;gap:8px;justify-items:end}
+.viewer{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12.5px;font-weight:700;padding:6px 10px 6px 6px;border-radius:999px;opacity:0;transform:translateX(16px);transition:all .5s var(--ease)}
+.viewer.on{opacity:1;transform:none}
+.viewer span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900}
+
+/* dispatch tile */
+.dsvg{position:absolute;left:0;top:0;width:100%;height:calc(100% - 44px)}
+.dsteps{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:6px}
+.dsteps span{flex:1;font-size:12.5px;font-weight:700;color:#9AA8B3;padding-top:10px;border-top:3px solid #E2EAF0;transition:color .4s,border-color .4s}
+.dsteps span.on{color:var(--navy);border-color:var(--blue)}
+.pkg{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:10px;background:var(--navy);display:grid;place-items:center;box-shadow:0 8px 16px -4px rgba(3,60,89,.5);offset-rotate:0deg}
+.pkg svg{width:18px;height:18px;color:#fff}
+
+/* group tile */
+.seats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.seat{aspect-ratio:1;border-radius:18px;border:2px dashed #CCD9E2;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;color:#fff;transition:all .5s cubic-bezier(.3,1.5,.5,1)}
+.seat.on{border:2px solid transparent;transform:scale(1)}
+.seat:not(.on){background:transparent!important;color:transparent}
+.gcount{display:flex;justify-content:space-between;margin-top:14px;font-size:14px;font-weight:700;color:var(--mute)}
+.gcount b{color:var(--navy);font-variant-numeric:tabular-nums}
+
+/* shared tile */
+.split-viz{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.split-viz svg{width:100%;height:96px}
+.split-viz .r1,.split-viz .r2{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300}
+.split-viz .r1{stroke:var(--blue)}
+.split-viz .r2{stroke:var(--navy)}
+.split-viz.go .r1,.split-viz.go .r2{animation:drawIn 1.4s var(--ease) forwards}
+.split-viz.go .r2{animation-delay:.3s}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prices div{border-radius:16px;background:var(--paper);padding:14px}
+.prices small{display:block;font-size:12.5px;color:var(--mute);font-weight:700}
+.prices b{font-family:var(--display);font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--navy);font-variant-numeric:tabular-nums}
+.prices .old{text-decoration:line-through;color:#9AA8B3}
+.prices .new b{color:var(--blue)}
+
+/* commission tile */
+.comm-viz{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;background:var(--paper);border-radius:24px;padding:26px}
+.ring-m{position:relative;width:150px;height:150px}
+.ring-m svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-m circle{fill:none;stroke-width:14}
+.ring-m .v{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-m .v b{color:var(--navy);font-family:var(--display);font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.ring-m .v small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.ledger div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--hair);font-size:15px;color:var(--mute)}
+.ledger b{color:var(--navy)}
+.ledger div:last-child{border:0}
+.ledger b{font-variant-numeric:tabular-nums}
+
+/* ---------- JOURNEY ---------- */
+.journey{padding:130px 0;background:#fff;border-top:1px solid var(--hair)}
+.journey .h2{color:var(--navy);max-width:14ch}
+.jhead{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.jtrack{position:relative;margin-top:70px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.jline{position:absolute;top:27px;left:28px;right:28px;height:2px;background:repeating-linear-gradient(90deg,#CCD9E2 0 8px,transparent 8px 16px)}
+.jline i{position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform 2.2s var(--ease)}
+.journey.in .jline i{transform:scaleX(1)}
+.jstep{position:relative}
+.jstep .n{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid #CCD9E2;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;color:#9AA8B3;transition:all .5s var(--ease)}
+.journey.in .jstep .n{background:var(--navy);border-color:var(--navy);color:#fff}
+.journey.in .jstep:nth-child(3) .n{transition-delay:.55s}
+.journey.in .jstep:nth-child(4) .n{transition-delay:1.1s}
+.journey.in .jstep:nth-child(5) .n{transition-delay:1.65s}
+.jstep h3{font-family:var(--display);font-weight:800;font-size:23px;letter-spacing:-.02em;color:var(--navy);margin:26px 0 8px}
+.jstep p{color:var(--mute);font-size:15.5px;max-width:28ch}
+
+/* ---------- SAFETY ---------- */
+.safety{background:var(--paper);color:var(--ink);padding:130px 0;position:relative;overflow:hidden}
+.sgrid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.sphoto{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:4/5;background:#0E2A3C}
+.sphoto img{width:100%;height:100%;object-fit:cover}
+.sphoto .shade{display:none}
+.sphoto .rec{top:22px;left:22px;font-size:13px}
+.sphoto .card{color:#fff;background:rgba(3,60,89,.82)!important;position:absolute;left:22px;right:22px;bottom:22px;border-radius:22px;padding:18px 20px;background:rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16)}
+.sphoto .card small{display:block;color:rgba(255,255,255,.65);font-size:13px}
+.sphoto .card b{font-size:17px}
+.sphoto .docs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sphoto .docs span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(34,197,94,.18);color:#86EFAC}
+.safety .h2{color:var(--navy)}
+.slist{margin-top:44px;display:grid;gap:0}
+.slist > div{display:grid;grid-template-columns:44px 1fr;gap:18px;padding:24px 0;border-top:1px solid var(--hair)}
+.slist > div:last-child{border-bottom:1px solid var(--hair)}
+.slist svg{width:28px;height:28px;color:var(--blue)}
+.slist h3{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--navy)}
+.slist p{color:var(--mute);margin-top:4px}
+
+/* ---------- DRIVERS ---------- */
+.drive{padding:130px 0;background:#fff}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.drive .h2{color:var(--navy)}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--hair);border-radius:999px;padding:5px;margin:30px 0 28px}
+.seg button{font-weight:900;font-size:15px;padding:10px 20px;border-radius:999px;color:var(--navy);transition:background .3s,color .3s}
+.seg button.on{background:var(--navy);color:#fff}
+.perks{display:grid;gap:22px}
+.perks > div{display:grid;grid-template-columns:28px 1fr;gap:14px}
+.perks svg{width:26px;height:26px;color:var(--blue);margin-top:2px}
+.perks h4{font-size:18px;font-weight:900;color:var(--navy)}
+.perks p{color:var(--mute)}
+.calc{background:var(--navy);color:#fff;border-radius:34px;padding:40px;position:relative;overflow:hidden}
+.calc h3{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.02em;position:relative}
+.calc .note{font-size:13.5px;color:rgba(255,255,255,.6);margin-top:6px;position:relative;max-width:46ch}
+.calc label{display:flex;justify-content:space-between;align-items:baseline;margin-top:30px;font-weight:700;position:relative}
+.calc label b{font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.calc input[type=range]{background:linear-gradient(90deg,var(--cyan) var(--p,40%),rgba(255,255,255,.15) var(--p,40%));position:relative}
+.calc input[type=range]::-webkit-slider-thumb{border-color:var(--cyan)}
+.calc input[type=range]::-moz-range-thumb{border-color:var(--cyan)}
+.cmp{display:grid;gap:16px;position:relative}
+.cmp small{display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.75);margin-bottom:7px}
+.cmp small b{color:#fff;font-variant-numeric:tabular-nums}
+.cmp .t{height:12px;border-radius:12px;background:rgba(255,255,255,.1);overflow:hidden}
+.cmp .t i{display:block;height:100%;border-radius:12px;transition:width .6s var(--ease)}
+.extra{position:relative;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.extra small{display:block;color:rgba(255,255,255,.65);font-size:14px}
+.extra b{font-family:var(--display);font-size:clamp(36px,4vw,48px);font-weight:800;letter-spacing:-.04em;color:var(--cyan);line-height:1;font-variant-numeric:tabular-nums}
+
+/* ---------- FINAL ---------- */
+.final{position:relative;background:var(--night);color:#fff;overflow:hidden;padding:130px 0 0}
+.fgrid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.final .h-display{font-size:clamp(48px,7vw,104px)}
+.final .lede{color:rgba(255,255,255,.7);margin:26px 0 36px}
+.qr{display:flex;align-items:center;gap:16px;margin-top:30px;color:rgba(255,255,255,.65);font-size:14px}
+.qr img{width:84px;height:84px;border-radius:14px;background:#fff;padding:6px}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:90px;border-top:1px solid rgba(255,255,255,.12)}
+.stats div{padding:34px 0 40px}
+.stats div+div{padding-left:28px;border-left:1px solid rgba(255,255,255,.12)}
+.stats b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(38px,4.4vw,60px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:8px;color:rgba(255,255,255,.6);font-weight:700}
+.fphones{position:relative;display:flex;justify-content:center;align-self:center}
+.arrive .pin-b{transform:scale(1)}
+.arrive .car-dot{opacity:1;animation:arriveCar 6s cubic-bezier(.45,.05,.4,1) infinite alternate}
+.arrive .pulse{opacity:1}
+.arrive .pulse::before{animation:ping 2s infinite}
+.arrive .pulse::after{animation:ping 2s 1s infinite}
+.arr-eta{display:flex;justify-content:space-between;align-items:baseline}
+.arr-eta b{font-family:var(--display);font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.arr-plate{margin-top:14px;display:flex;justify-content:space-between;align-items:center;background:var(--paper);border-radius:14px;padding:12px 14px}
+.arr-plate b{font-size:17px;letter-spacing:.08em;color:var(--navy)}
+.arr-plate small{color:var(--mute);font-size:12.5px}
+.arr-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.arr-actions span{text-align:center;font-weight:900;font-size:14px;padding:12px;border-radius:12px;background:var(--paper);color:var(--navy)}
+.arr-actions span:first-child{background:var(--blue);color:#fff}
+@keyframes arriveCar{from{offset-distance:0%}to{offset-distance:100%}}
+
+/* faq */
+.faq{padding:130px 0;background:var(--paper)}
+.fqgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.faq .h2{color:var(--navy);position:sticky;top:110px}
+.fqlist{border-top:1px solid var(--hair)}
+.fqlist details{border-bottom:1px solid var(--hair)}
+.fqlist summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-family:var(--display);font-weight:700;font-size:clamp(18px,1.8vw,22px);letter-spacing:-.015em;color:var(--navy)}
+.fqlist summary::-webkit-details-marker{display:none}
+.fqlist summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--navy),var(--navy)) center/14px 2px no-repeat,linear-gradient(var(--navy),var(--navy)) center/2px 14px no-repeat;transition:transform .3s var(--ease)}
+.fqlist details[open] summary::after{transform:rotate(45deg)}
+.fqlist p{color:var(--mute);font-size:16.5px;max-width:60ch;padding:0 0 26px;margin-top:-8px}
+@media (max-width:960px){.fqgrid{grid-template-columns:1fr;gap:30px}.faq{padding:96px 0}.faq .h2{position:static}}
+
+/* footer */
+footer{background:var(--deep);color:rgba(255,255,255,.6);padding:70px 0 34px;font-size:15px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px}
+footer h6{color:#fff;font-size:15px;font-weight:900;margin-bottom:16px}
+footer a,footer p{display:block;margin-bottom:10px;transition:color .2s}
+footer a:hover{color:#fff}
+.soc{display:flex;gap:10px;margin-top:18px}
+.soc a{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;margin:0}
+.soc a:hover{background:var(--blue);border-color:var(--blue)}
+.soc svg{width:18px;height:18px}
+.fb{border-top:1px solid rgba(255,255,255,.1);margin-top:50px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px}
+.fb div{display:flex;gap:22px}
+
+/* mobile dock */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;align-items:center;justify-content:space-between;gap:12px;background:rgba(3,60,89,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;padding:10px 10px 10px 18px;border-radius:20px;border:1px solid rgba(255,255,255,.1);transform:translateY(160%);transition:transform .45s var(--ease)}
+.dock.show{transform:none}
+.dock.show.away{transform:translateY(160%)}
+.dock b{font-size:15px;display:block}
+.dock small{color:rgba(255,255,255,.6);font-size:12.5px}
+
+@keyframes lnUp{to{transform:none}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes phoneIn{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes ping{from{transform:scale(1);opacity:1}to{transform:scale(4.5);opacity:0}}
+@keyframes loading{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@keyframes dash{to{background-position:0 70px}}
+@keyframes lights{to{transform:translateX(-32px)}}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+@keyframes travel{from{offset-distance:0%}to{offset-distance:100%}}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1100px){
+  .t-rides{grid-column:span 12;grid-row:auto}
+  .t-live{grid-column:span 6;grid-row:auto}
+  .t-dispatch{grid-column:span 6}
+  .t-group,.t-shared{grid-column:span 6}
+  .t-comm{grid-template-columns:1fr}
+}
+@media (max-width:960px){
+  .nav-links,.nav-right .btn{display:none}
+  .burger{display:grid;place-items:center}
+  .drawer{display:block;position:fixed;top:76px;left:12px;right:12px;z-index:49;background:var(--night);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:10px;transform:translateY(-12px);opacity:0;pointer-events:none;transition:all .3s var(--ease)}
+  .drawer.open{transform:none;opacity:1;pointer-events:auto}
+  .drawer a{display:block;color:#fff;font-weight:700;font-size:18px;padding:14px 16px;border-radius:14px}
+  .drawer a:hover{background:rgba(255,255,255,.06)}
+  .hero{padding:120px 0 80px}
+  .hero-grid,.moves-head,.sgrid,.dgrid,.fgrid{grid-template-columns:1fr}
+  .hero-phone-wrap{margin-top:20px}
+  .hero-steps{display:none}
+  .moves,.journey,.safety,.drive{padding:96px 0}
+  .final{padding-top:96px}
+  .jtrack{grid-template-columns:1fr 1fr;gap:44px 24px}
+  .jline{display:none}
+  .sgrid,.dgrid{gap:50px}
+  .sphoto{aspect-ratio:4/3}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(3){padding-left:0;border-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
+  .fphones{margin:30px auto 0}
+  .fg{grid-template-columns:1fr 1fr}
+  .dock{display:flex}
+  footer{padding-bottom:110px}
+}
+@media (max-width:720px){
+  .wrap{width:calc(100% - 36px)}
+  .t-live,.t-dispatch,.t-group,.t-shared{grid-column:span 12}
+  .tile{padding:24px;border-radius:26px}
+  .rides-ui{grid-template-columns:1fr}
+  .rmap{min-height:230px}
+  .rfare{font-size:48px}
+  .comm-viz{grid-template-columns:1fr;justify-items:center;text-align:left}
+  .comm-viz .ledger{width:100%}
+  .calc{padding:28px;border-radius:28px}
+  .hero-steps li{font-size:13px}
+}
+@media (max-width:420px){
+  .hero-phone-wrap{height:calc(660px * .86);}
+  .hero-phone-wrap .phone{transform:scale(.86);transform-origin:top center}
+  .jtrack{grid-template-columns:1fr;gap:26px}
+  .jstep{display:grid;grid-template-columns:56px 1fr;column-gap:18px;align-items:start}
+  .jstep h3{margin:4px 0 4px}
+  .jstep p{grid-column:2}
+  .fg{grid-template-columns:1fr}
+  .store{padding:9px 16px 9px 12px}
+  .store b{font-size:15.5px}
+}
+@media (max-width:720px){
+  .bento{display:flex;flex-direction:column;gap:14px}
+  .moves{padding:80px 0 72px}
+  .moves-head{gap:14px;margin-bottom:30px}
+  .bento .tile{min-height:0;height:auto;padding:22px;border-radius:24px}
+  .tile h3{font-size:23px}
+  .tile .d{font-size:14.5px;margin-top:6px}
+  .tile .stage{margin-top:18px;display:flex;flex-direction:column;justify-content:center;flex:none;min-height:0}
+  .t-dispatch .stage{height:190px}
+  .t-comm{display:flex!important;flex-direction:column;gap:18px}
+  .t-comm h3{font-size:26px}
+  .t-comm .d{margin-top:8px!important}
+  /* rides */
+  .rides-ui{display:flex;flex-direction:column;gap:12px}
+  .rmap{min-height:0;height:140px;flex:none;border-radius:16px}
+  .rfare{font-size:40px;margin:2px 0 0}
+  .rhint{display:none}
+  .rpanel .lbl{font-size:12.5px}
+  input[type=range]{margin:14px 0 12px}
+  .rstate{min-height:96px}
+  .find-btn{padding:14px;font-size:15px}
+  .drv .plate small{display:none}
+  .drv .plate b{white-space:nowrap;font-size:12px}
+  .drv{gap:10px}
+  .drv .ph{width:42px;height:42px;font-size:16px}
+  /* live */
+  .feed{margin-top:16px;min-height:0;height:300px;flex:none;border-radius:18px}
+  .viewer{font-size:11.5px}
+  /* group */
+  .seats{gap:8px;max-width:260px;margin:0 auto;width:100%}
+  .seat{border-radius:14px;font-size:18px}
+  .gcount{max-width:260px;margin:14px auto 0;width:100%}
+  /* shared */
+  .split-viz{justify-content:center;gap:26px}
+  .prices b{font-size:24px}
+  /* commission */
+  .comm-viz{padding:18px;gap:14px;width:100%;align-self:stretch}
+  .ring-m{width:118px;height:118px}
+  .ring-m .v b{font-size:30px}
+  .ledger div{padding:8px 0;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Sabi Ride home">
+      <img src="https://www.sabiride.net/images/new/new_logo.png" alt="Sabi Ride" onerror="this.outerHTML='<span>SabiRide</span>'">
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#moves">Features</a>
+      <a href="#journey">How it works</a>
+      <a href="#safety">Safety</a>
+      <a href="#drive">Drive with us</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#get" class="btn btn-light">Get the app</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <a href="#moves">Features</a><a href="#journey">How it works</a><a href="#safety">Safety</a><a href="#drive">Drive with us</a><a href="#get">Get the app</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="h-display" aria-label="Anywhere wey you dey go, we sabi am.">
+        <span class="ln"><span>Anywhere wey</span></span>
+        <span class="ln"><span>you dey go,</span></span>
+        <span class="ln"><span>we sabi am.</span></span>
+      </h1>
+      <p class="lede">Name your own fare, ride with drivers we've verified, and stream the trip live to the people who care. Rides, dispatch, group and shared trips in one app.</p>
+      <div class="hero-actions">
+        <a class="store" href="https://apps.apple.com/ng/app/sabi-ride/id6742684983" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4 1-1.4 1.3-2.7 1.4-2.8-.1 0-2.7-1-2.7-4.2zM13.9 5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+          <span><small>Download on the</small><b>App Store</b></span>
+        </a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.milliHub.sabiride" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path fill="#34D399" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.7-.6-1.2V3.5c0-.5.2-1 .6-1.2z"/><path fill="#60A5FA" d="m16.7 8.7-3.3 3.3-9.8-9.7c.2-.1.5-.2.8-.2.3 0 .5.1.8.2l11.5 6.4z"/><path fill="#F87171" d="m16.7 15.3-11.5 6.4c-.3.2-.5.2-.8.2-.3 0-.6-.1-.8-.2l9.8-9.7 3.3 3.3z"/><path fill="#FBBF24" d="M20.4 12c0 .6-.3 1.1-.8 1.4l-2.9 1.9-3.3-3.3 3.3-3.3 2.9 1.9c.5.3.8.8.8 1.4z"/></svg>
+          <span><small>Get it on</small><b>Google Play</b></span>
+        </a>
+      </div>
+      <ol class="hero-steps" id="heroSteps" aria-label="A Sabi trip">
+        <li data-k="0"><i>1</i>Set your trip</li>
+        <li data-k="1"><i>2</i>Offer your fare</li>
+        <li data-k="3"><i>3</i>Driver accepts</li>
+        <li data-k="4"><i>4</i>Stream it live</li>
+      </ol>
+    </div>
+
+    <div class="hero-phone-wrap" aria-hidden="true">
+      <div class="phone" id="heroPhone" data-s="0">
+        <div class="screen">
+          <div class="map">
+            <svg width="300" height="640" viewBox="0 0 300 640">
+              <g class="blocks"><rect x="20" y="40" width="90" height="120" rx="10"/><rect x="130" y="40" width="150" height="80" rx="10"/><rect x="190" y="250" width="100" height="90" rx="10"/><rect x="20" y="380" width="120" height="70" rx="10"/><rect x="190" y="380" width="100" height="160" rx="10"/><rect x="20" y="480" width="120" height="70" rx="10"/></g>
+              <g class="parks"><rect x="130" y="140" width="70" height="90" rx="12"/><rect x="20" y="180" width="90" height="70" rx="12"/></g>
+              <g class="roads"><path d="M0 240 H300 M0 360 H300 M120 0 V640 M170 0 V640 M0 470 H300" stroke-width="12"/><path d="M60 0 V640 M240 0 V640 M0 130 H300 M0 565 H300" stroke-width="6"/></g>
+              <g font-family="Lato" font-size="9.5" font-weight="700" fill="#7A93A6" letter-spacing=".4"><text x="196" y="258">Ahmadu Bello</text><text x="12" y="354">Aminu Kano Cres.</text><text x="146" y="186" fill="#3E8E5C">Jabi Park</text><text x="24" y="425">WUSE 2</text><text x="200" y="100">JABI</text></g>
+              <path class="route-bg" d="M60 470 V360 H170 V240 H240 V130"/>
+              <path class="route" d="M60 470 V360 H170 V240 H240 V130"/>
+            </svg>
+            <div class="pulse" style="left:60px;top:470px"></div>
+            <div class="pin-a" style="left:60px;top:470px"></div>
+            <div class="pin-b" style="left:240px;top:130px"></div>
+            <div class="car-dot" id="heroCar" style="offset-path:path('M60 470 V360 H170 V240 H240 V130');offset-distance:0%;offset-rotate:0deg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 1 1.7V17a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4.3A2 2 0 0 1 5 11zm2.2 0h9.6l-1.1-3.4a.5.5 0 0 0-.5-.3H8.8a.5.5 0 0 0-.5.3L7.2 11zM7 14.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm10 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg></div>
+          </div>
+          <div class="h-search">
+            <div class="r"><span class="d" style="background:var(--navy)"></span><span style="color:var(--mute)">Wuse 2, Abuja</span></div>
+            <div class="r"><span class="d" style="background:var(--blue)"></span><span class="typed" id="typed"></span></div>
+          </div>
+          <div class="h-live"><i></i>LIVE</div>
+          <div class="h-watch">Mum and Tunde watching</div>
+          <div class="h-sheet">
+            <div class="panel" data-p="0"><h5>Where are you going?</h5><p>Type a destination to see your route.</p></div>
+            <div class="panel" data-p="1"><h5>Offer your fare</h5><p>Name a price that works for you.</p><div class="fare">₦<span id="hFare">1,800</span></div><span class="app-btn" id="hBtn">Find a driver</span></div>
+            <div class="panel" data-p="2"><h5>Finding a driver near you</h5><p>Sending your ₦2,500 offer to verified drivers.</p><div class="loadbar"><i></i></div><div class="mini-avs"><span></span><span></span><span></span><span></span></div></div>
+            <div class="panel" data-p="3"><span class="tag-ok">Offer accepted</span><div class="drv"><div class="ph">M</div><div><b>Musa A. ★ 4.9</b><small>Toyota Corolla, ABJ 412 KL</small></div></div><div class="okrow"><span>Arriving in 3 min</span><b>₦2,500</b></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAND -->
+<div class="band">
+  <div class="wrap">
+    <a href="#safety"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>Every driver checked with NIN and licence</a>
+    <a href="#moves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Live-stream any trip</a>
+    <a href="#moves"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9h6M9 12h6M12 9v8"/></svg>You set the fare</a>
+    <a href="#get"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Made in Abuja</a>
+  </div>
+</div>
+
+<!-- ALL MOVES (bento, all live) -->
+<section class="moves" id="moves">
+  <div class="wrap">
+    <div class="moves-head">
+      <div><span class="kicker">Everything in one app</span><h2 class="h2">Pick how you<br>want to move.</h2></div>
+      <p class="lede">Ride alone, bring the crew, split the cost or send a package. Each one below is playing just as it works in the app.</p>
+    </div>
+
+    <div class="bento">
+      <!-- Rides -->
+      <article class="tile t-rides">
+        <h3>Rides at your price</h3>
+        <p class="d">Set your pickup and destination, offer a fare, and a verified driver accepts.</p>
+        <div class="stage">
+          <div class="rides-ui" id="rides" data-st="idle">
+            <div class="rmap">
+              <svg viewBox="0 0 300 330" preserveAspectRatio="xMidYMid slice">
+                <g class="blocks"><rect x="10" y="10" width="80" height="90" rx="10"/><rect x="190" y="10" width="100" height="70" rx="10"/><rect x="190" y="200" width="100" height="120" rx="10"/><rect x="10" y="200" width="80" height="50" rx="10"/></g>
+                <g class="parks"><rect x="110" y="20" width="60" height="70" rx="12"/></g>
+                <g class="roads"><path d="M0 110 H300 M0 180 H300 M100 0 V330 M180 0 V330" stroke-width="12"/><path d="M0 270 H300 M240 0 V330" stroke-width="6"/></g>
+                <path class="route-bg" d="M66 252 V180 H180 V110 H240 V60"/>
+                <path d="M66 252 V180 H180 V110 H240 V60" fill="none" stroke="#0088CD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 10"/>
+              </svg>
+              <div class="pulse" style="left:22%;top:76%"></div>
+              <div class="pin-a" style="left:22%;top:76%"></div>
+              <div class="pin-b" style="left:80%;top:18%;transform:scale(1)"></div>
+              <div class="near pick" style="left:62%;top:55%"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 1 1.7V17a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4.3A2 2 0 0 1 5 11z"/></svg></div>
+              <div class="near" style="left:85%;top:85%"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 1 1.7V17a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4.3A2 2 0 0 1 5 11z"/></svg></div>
+              <div class="near" style="left:12%;top:20%"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 1 1.7V17a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4.3A2 2 0 0 1 5 11z"/></svg></div>
+            </div>
+            <div class="rpanel">
+              <span class="lbl">Wuse 2 to Jabi Lake Mall</span>
+              <div class="rfare">₦<span id="rFare">2,500</span></div>
+              <span class="rhint">Drag to change your offer</span>
+              <input type="range" id="rRange" min="1000" max="6000" step="100" value="2500" aria-label="Your fare offer in naira">
+              <div class="rstate" aria-live="polite">
+                <div class="st-idle"><button type="button" class="find-btn" id="findBtn">Find a driver</button></div>
+                <div class="st-search"><p>Finding a driver near you</p><small>Your offer is going to verified drivers nearby.</small><div class="loadbar"><i></i></div></div>
+                <div class="st-found"><span class="tag-ok">Offer accepted</span><div class="drv"><div class="ph">K</div><div><b>Kelechi O.</b><small>Honda Accord, ★ 4.8</small></div><div class="plate"><b>KUJ 208 AB</b><small>2 min away</small></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Live -->
+      <article class="tile t-live">
+        <h3>Live-stream your trip</h3>
+        <p class="d">Drivers and passengers can stream the ride so the people you trust can watch along.</p>
+        <div class="feed" aria-hidden="true">
+          <div class="sky"></div>
+          <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="road"></div>
+          <div class="rec"><i></i>LIVE</div>
+          <div class="viewers" id="viewers">
+            <div class="viewer"><span style="background:#0088CD">M</span>Mum joined</div>
+            <div class="viewer"><span style="background:#0088CD">T</span>Tunde joined</div>
+            <div class="viewer"><span style="background:#5B6B78">A</span>Aisha joined</div>
+          </div>
+          <div class="dash"><div><b>Garki to Gwarinpa</b><small>Driver verified, trip on route</small></div><b id="liveTimer">00:00</b></div>
+        </div>
+      </article>
+
+      <!-- Dispatch -->
+      <article class="tile t-dispatch">
+        <h3>Dispatch</h3>
+        <p class="d">Send documents, food or parcels across town with our dispatch riders.</p>
+        <div class="stage" aria-hidden="true">
+          <svg class="dsvg" id="dsvg"><path id="dpath" fill="none" stroke="#E2EAF0" stroke-width="6" stroke-linecap="round"/><circle id="dA" r="7" fill="#033C59"/><circle id="dB" r="7" fill="#0088CD"/></svg>
+          <div class="pkg" id="pkg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div>
+          <div class="dsteps" id="dsteps"><span>Picked up</span><span>On the way</span><span>Delivered</span></div>
+        </div>
+      </article>
+
+      <!-- Group -->
+      <article class="tile t-group">
+        <h3>Group rides</h3>
+        <p class="d">Move the whole crew together with friends and family.</p>
+        <div class="stage" aria-hidden="true">
+          <div class="seats" id="seats">
+            <div class="seat" style="background:#033C59">A</div><div class="seat" style="background:#0088CD">T</div><div class="seat" style="background:#033C59">K</div>
+            <div class="seat" style="background:#0088CD">Z</div><div class="seat" style="background:#033C59">B</div><div class="seat" style="background:#0088CD">O</div>
+          </div>
+          <div class="gcount"><span>Seats filled</span><b id="gnum">0 of 6</b></div>
+        </div>
+      </article>
+
+      <!-- Shared -->
+      <article class="tile t-shared">
+        <h3>Shared rides</h3>
+        <p class="d">Going the same way as someone? Share the ride and split the fare.</p>
+        <div class="stage">
+          <div class="split-viz" id="split" aria-hidden="true">
+            <svg viewBox="0 0 300 96" preserveAspectRatio="none"><path class="r1" d="M10 20 C 80 20, 110 50, 170 50 H 290"/><path class="r2" d="M10 80 C 80 80, 110 50, 170 50 H 290"/><circle cx="10" cy="20" r="6" fill="#0088CD"/><circle cx="10" cy="80" r="6" fill="#033C59"/><circle cx="290" cy="50" r="7" fill="#67E8F9" stroke="#033C59" stroke-width="3"/></svg>
+            <div class="prices"><div><small>Riding alone</small><b class="old">₦3,000</b></div><div class="new"><small>Your share</small><b id="share">₦3,000</b></div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- No commission -->
+      <article class="tile t-comm">
+        <div>
+          <h3>Drivers keep every naira of the fare.</h3>
+          <p class="d" style="margin-top:14px">No commission. Drivers pay a small daily fee from ₦900 and get paid out daily.</p>
+        </div>
+        <div class="comm-viz" aria-hidden="true">
+          <div class="ring-m"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" stroke="#E2EAF0"/><circle id="ringArc" cx="75" cy="75" r="60" stroke="#0088CD" stroke-linecap="round" stroke-dasharray="377" stroke-dashoffset="377" style="transition:stroke-dashoffset 1.6s var(--ease)"/></svg><div class="v"><div><b><span id="ringVal">0</span>%</b><small>yours to keep</small></div></div></div>
+          <div class="ledger">
+            <div><span>Fares today</span><b>₦<span id="ledFare">0</span></b></div>
+            <div><span>Commission</span><b>₦0</b></div>
+            <div><span>Daily fee</span><b>₦900</b></div>
+            <div><span>Paid out</span><b>Today</b></div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="bento-nav"><div class="dots" id="dots" role="tablist" aria-label="Features"></div><span class="bento-count" id="bcount">1 of 6</span></div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey" id="journey">
+  <div class="wrap">
+    <div class="jhead">
+      <h2 class="h2">From your door to theirs in four steps.</h2>
+      <p class="lede">No surge surprises. You see the route, you set the price, and you know who's driving before they arrive.</p>
+    </div>
+    <div class="jtrack">
+      <div class="jline"><i></i></div>
+      <div class="jstep"><div class="n">1</div><h3>Set your trip</h3><p>Enter your pickup point and destination in the app.</p></div>
+      <div class="jstep"><div class="n">2</div><h3>Offer your fare</h3><p>Name a price that works for you and send your request.</p></div>
+      <div class="jstep"><div class="n">3</div><h3>Meet your driver</h3><p>A verified Sabi driver accepts and comes to pick you up.</p></div>
+      <div class="jstep"><div class="n">4</div><h3>Ride and stream</h3><p>Stream the trip live if you like, then rate your driver.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section class="safety" id="safety">
+  <div class="wrap sgrid">
+    <div class="sphoto">
+      <img src="https://www.sabiride.net/images/sections/car_driver.webp" alt="A Sabi Ride driver on a trip" loading="lazy" onerror="this.remove()">
+      <div class="shade"></div>
+      <div class="rec"><i></i>LIVE</div>
+      <div class="card"><small>Your driver</small><b>Verified before the first trip</b>
+        <div class="docs"><span>Driver's licence</span><span>NIN</span><span>Vehicle licence</span><span>Roadworthiness</span><span>Proof of ownership</span></div>
+      </div>
+    </div>
+    <div>
+      <span class="kicker">Safety</span>
+      <h2 class="h2">Safety you<br>can see.</h2>
+      <p class="lede" style="margin-top:22px">Safety isn't an add-on at Sabi Ride. It's built into every trip, for riders and drivers.</p>
+      <div class="slist">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg><div><h3>Live trip streaming</h3><p>Share a live view of your ride with people you trust.</p></div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg><div><h3>Verified drivers</h3><p>Licence, NIN and vehicle documents are checked before anyone drives.</p></div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3z"/></svg><div><h3>Ratings both ways</h3><p>Riders and drivers rate each other after every trip.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DRIVE -->
+<section class="drive" id="drive">
+  <div class="wrap dgrid">
+    <div>
+      <span class="kicker">Drive or deliver</span>
+      <h2 class="h2">As you sabi drive,<br>you go sabi earn.</h2>
+      <div class="seg" role="group" aria-label="Choose role">
+        <button type="button" class="on" data-m="driver" aria-pressed="true">Driver</button>
+        <button type="button" data-m="dispatch" aria-pressed="false">Dispatch rider</button>
+      </div>
+      <div class="perks">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><div><h4 id="pk1h">More trips, more money</h4><p id="pk1">Requests come in all day, so you stand to get more trips.</p></div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><h4>Your schedule</h4><p>Go online and offline whenever you want.</p></div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><h4>Paid daily</h4><p>No waiting for a weekly or monthly payout.</p></div></div>
+      </div>
+      <a href="https://www.sabiride.net/signup" class="btn btn-blue" style="margin-top:36px" id="applyBtn">Apply to drive</a>
+    </div>
+
+    <div class="calc">
+      <h3>See what you keep</h3>
+      <p class="note">Set your usual daily fares. We compare Sabi's ₦900 daily fee with an app that takes 25% commission.</p>
+      <label for="earn"><span>Daily fares</span><b>₦<span id="earnVal">25,000</span></b></label>
+      <input type="range" id="earn" min="5000" max="80000" step="1000" value="25000">
+      <div class="cmp">
+        <div><small><span>With 25% commission</span><b id="otherVal">₦18,750</b></small><div class="t"><i id="otherBar" style="background:rgba(255,255,255,.35)"></i></div></div>
+        <div><small><span>With Sabi Ride</span><b id="sabiVal">₦24,100</b></small><div class="t"><i id="sabiBar" style="background:var(--cyan)"></i></div></div>
+      </div>
+      <div class="extra"><div><small>Extra you keep each month</small><b id="monthVal">₦160,500</b></div><small>Based on 30 working days</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap fqgrid">
+    <h2 class="h2">Questions,<br>answered.</h2>
+    <div class="fqlist">
+      <details><summary>How does offering my own fare work?</summary><p>Enter your pickup and destination, then name the price you want to pay. Your offer goes to verified drivers nearby, and one who accepts comes to pick you up. You see the driver and the agreed fare before the trip starts.</p></details>
+      <details><summary>How do I live-stream my trip?</summary><p>Start a stream from the trip screen and share it with the people you trust. They can watch the ride live until you arrive. Drivers can stream too.</p></details>
+      <details><summary>How are drivers verified?</summary><p>Before anyone drives with Sabi Ride we check their driver's licence, NIN, vehicle licence, roadworthiness and proof of ownership. Riders and drivers also rate each other after every trip.</p></details>
+      <details><summary>Can I share a ride or book for a group?</summary><p>Yes. Shared rides let you split the fare with another rider going your way, and group rides move friends and family together in one booking.</p></details>
+      <details><summary>How much do drivers pay?</summary><p>No commission. Drivers pay a small daily fee, from ₦900, keep everything they earn from fares, and get paid out daily.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="get">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h2 class="h-display">Your ride is<br>waiting.</h2>
+        <p class="lede">Download Sabi Ride, offer your fare and get moving across Abuja and beyond.</p>
+        <div class="hero-actions" style="opacity:1;animation:none;margin-top:0">
+          <a class="store" href="https://apps.apple.com/ng/app/sabi-ride/id6742684983" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4 1-1.4 1.3-2.7 1.4-2.8-.1 0-2.7-1-2.7-4.2zM13.9 5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.milliHub.sabiride" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#34D399" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.7-.6-1.2V3.5c0-.5.2-1 .6-1.2z"/><path fill="#60A5FA" d="m16.7 8.7-3.3 3.3-9.8-9.7c.2-.1.5-.2.8-.2.3 0 .5.1.8.2l11.5 6.4z"/><path fill="#F87171" d="m16.7 15.3-11.5 6.4c-.3.2-.5.2-.8.2-.3 0-.6-.1-.8-.2l9.8-9.7 3.3 3.3z"/><path fill="#FBBF24" d="M20.4 12c0 .6-.3 1.1-.8 1.4l-2.9 1.9-3.3-3.3 3.3-3.3 2.9 1.9c.5.3.8.8.8 1.4z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+        </div>
+        <div class="qr"><img src="https://www.sabiride.net/images/sections/qr-code.png" alt="QR code to download Sabi Ride" loading="lazy" onerror="this.parentNode.remove()"><span>On a computer? Scan with your<br>phone camera to download.</span></div>
+      </div>
+      <div class="fphones" aria-hidden="true">
+        <div class="phone arrive">
+          <div class="screen">
+            <div class="map">
+              <svg width="300" height="640" viewBox="0 0 300 640">
+                <g class="blocks"><rect x="20" y="40" width="90" height="120" rx="10"/><rect x="130" y="40" width="150" height="80" rx="10"/><rect x="190" y="250" width="100" height="90" rx="10"/><rect x="20" y="260" width="90" height="80" rx="10"/></g>
+                <g class="parks"><rect x="130" y="140" width="70" height="90" rx="12"/></g>
+                <g class="roads"><path d="M0 240 H300 M0 360 H300 M120 0 V640 M170 0 V640" stroke-width="12"/><path d="M60 0 V640 M240 0 V640 M0 130 H300" stroke-width="6"/></g>
+                <path class="route-bg" d="M240 130 V240 H120 V300"/>
+                <path d="M240 130 V240 H120 V300" fill="none" stroke="#0088CD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="pulse" style="left:120px;top:300px"></div>
+              <div class="pin-a" style="left:120px;top:300px"></div>
+              <div class="car-dot" style="offset-path:path('M240 130 V240 H140');offset-rotate:0deg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 1 1.7V17a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H7v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4.3A2 2 0 0 1 5 11z"/></svg></div>
+            </div>
+            <div class="h-sheet" style="min-height:260px">
+              <div class="panel on" style="top:30px">
+                <div class="arr-eta"><h5>Musa is arriving</h5><b>1 min</b></div>
+                <p>Toyota Corolla, silver</p>
+                <div class="arr-plate"><b>ABJ 412 KL</b><small>Pickup PIN 4821</small></div>
+                <div class="arr-actions"><span>Share trip</span><span>Call driver</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b data-count="833">0</b><span>People on Sabi Ride</span></div>
+      <div><b data-count="254">0</b><span>Sabi drivers</span></div>
+      <div><b data-count="513">0</b><span>Passengers</span></div>
+      <div><b data-count="74">0</b><span>Completed rides</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a href="#top" class="logo"><img src="https://www.sabiride.net/images/new/new_footer_logo.png" alt="Sabi Ride" onerror="this.outerHTML='<span>SabiRide</span>'"></a>
+        <p style="margin-top:20px">Info@sabiride.net</p>
+        <p>+234 906 141 2184</p>
+        <p>Abuja, Nigeria</p>
+        <div class="soc">
+          <a href="https://www.facebook.com/profile.php?id=61553823904645" aria-label="Sabi Ride on Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H6v4h3v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg></a>
+          <a href="https://www.linkedin.com/company/sabi-ride/" aria-label="Sabi Ride on LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm4 6h4v1.7c.6-1 2-2 4-2 4 0 4 2.7 4 6V21h-4v-5.5c0-1.5 0-3.3-2-3.3s-2.3 1.6-2.3 3.2V21H10z"/></svg></a>
+          <a href="https://www.instagram.com/sabiride.ng" aria-label="Sabi Ride on Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://x.com/SabiRide" aria-label="Sabi Ride on X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
+        </div>
+      </div>
+      <div><h6>Products</h6><a href="https://www.sabiride.net/services">Rides</a><a href="https://www.sabiride.net/services">Food delivery</a><a href="https://www.sabiride.net/services">Grocery delivery</a><a href="https://sabicash.sabiride.net" target="_blank" rel="noopener">Sabi Cash</a></div>
+      <div><h6>Company</h6><a href="https://www.sabiride.net/about">About us</a><a href="https://www.sabiride.net/blogs">News and updates</a><a href="https://www.sabiride.net/driver">Drive or deliver</a><a href="https://www.sabiride.net/signup">Sign up</a></div>
+      <div><h6>Legal</h6><a href="https://www.sabiride.net/terms">Terms and conditions</a><a href="https://www.sabiride.net/policy">Privacy policy</a></div>
+    </div>
+    <div class="fb"><span>© <span id="yr">2026</span> Sabi Ride. All rights reserved.</span><div><span>Made in Abuja</span></div></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><div><b>Get Sabi Ride</b><small>Offer your fare and ride safe</small></div><a class="btn btn-light" style="padding:11px 18px;font-size:14px" href="#get">Download</a></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const fmt = n => Math.round(n).toLocaleString('en-NG');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 400) : ms));
+  $('#yr').textContent = new Date().getFullYear();
+
+  function tween(el, from, to, ms, pre = ''){
+    if (reduce) { el.textContent = pre + fmt(to); return; }
+    const t0 = performance.now();
+    const f = t => { const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3); el.textContent = pre + fmt(from + (to - from) * e); if (p < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }
+  // run a loop only while its element is on screen
+  function whenVisible(el, cb){ new IntersectionObserver(es => es.forEach(e => cb(e.isIntersecting)), {threshold:.25}).observe(el); }
+
+  /* nav */
+  const nav = $('#nav'), dock = $('#dock'), drawer = $('#drawer'), burger = $('#burger');
+  const links = $$('.nav-links a');
+  function onScroll(){
+    const y = scrollY;
+    nav.classList.toggle('solid', y > 30);
+    const end = document.body.scrollHeight - innerHeight * 1.8;
+    dock.classList.toggle('show', y > innerHeight * .9 && y < end);
+    let cur = null;
+    links.forEach(a => { const s = $(a.getAttribute('href')); if (s && s.getBoundingClientRect().top < innerHeight * .35) cur = a; });
+    links.forEach(a => a.classList.toggle('on', a === cur));
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  burger.addEventListener('click', () => { const o = drawer.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+  $$('#drawer a').forEach(a => a.addEventListener('click', () => { drawer.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+
+  /* ---------- STORE BUTTON MATCHES THE VISITOR'S PHONE ---------- */
+  const ua = navigator.userAgent || '';
+  const isiOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/.test(ua);
+  if (isiOS || isAndroid){
+    $$('a.store').forEach(a => { const apple = a.href.includes('apple.com'); if ((isiOS && !apple) || (isAndroid && apple)) a.style.display = 'none'; });
+    $$('.qr').forEach(q => q.style.display = 'none');
+    const storeUrl = isiOS ? 'https://apps.apple.com/ng/app/sabi-ride/id6742684983' : 'https://play.google.com/store/apps/details?id=com.milliHub.sabiride';
+    $$('a[href="#get"]').forEach(a => { if (a.closest('.dock') || a.closest('.nav-right')){ a.href = storeUrl; a.target = '_blank'; a.rel = 'noopener'; } });
+  }
+
+  /* ---------- HERO TRIP LOOP ---------- */
+  const phone = $('#heroPhone'), typed = $('#typed'), hFare = $('#hFare'), hBtn = $('#hBtn'), car = $('#heroCar');
+  const panels = $$('#heroPhone .panel'), hsteps = $$('#heroSteps li');
+  function stage(s){
+    phone.dataset.s = s;
+    const pIdx = s >= 3 ? 3 : s;
+    panels.forEach(p => p.classList.toggle('on', +p.dataset.p === pIdx));
+    hsteps.forEach(li => { const k = +li.dataset.k; li.classList.toggle('on', k === s || (s === 2 && k === 1)); li.classList.toggle('done', k < s && !(s === 2 && k === 1)); });
+  }
+  let heroOn = true;
+  whenVisible(phone, v => heroOn = v);
+  async function heroLoop(){
+    while (true){
+      while (!heroOn) await sleep(400);
+      // 0: type destination
+      stage(0); typed.textContent = ''; car.style.transition = 'none'; car.style.offsetDistance = '0%';
+      await sleep(700);
+      for (const ch of 'Jabi Lake Mall'){ typed.textContent += ch; await sleep(reduce ? 0 : 70); }
+      await sleep(500);
+      // 1: offer fare
+      stage(1); hFare.textContent = '1,800';
+      await sleep(900); tween(hFare, 1800, 2500, 900);
+      await sleep(1500); hBtn.classList.add('pressed'); await sleep(220); hBtn.classList.remove('pressed');
+      // 2: searching
+      stage(2); await sleep(2300);
+      // 3: accepted, car drives
+      stage(3); await sleep(300);
+      car.style.transition = reduce ? 'none' : 'offset-distance 5.5s cubic-bezier(.45,.05,.4,1)';
+      car.style.offsetDistance = '100%';
+      await sleep(1800);
+      // 4: live
+      stage(4); await sleep(4200);
+    }
+  }
+  heroLoop();
+
+  /* ---------- RIDES TILE ---------- */
+  const rides = $('#rides'), rRange = $('#rRange'), rFare = $('#rFare'), findBtn = $('#findBtn');
+  const paint = r => r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
+  const setFare = v => { rRange.value = v; rFare.textContent = fmt(v); paint(rRange); };
+  setFare(2500);
+  let userUntil = 0, busy = false;
+  rRange.addEventListener('input', () => { userUntil = Date.now() + 12000; rFare.textContent = fmt(+rRange.value); paint(rRange); });
+  async function runSearch(){
+    if (busy) return; busy = true;
+    findBtn.classList.add('pressed'); await sleep(160); findBtn.classList.remove('pressed');
+    rides.dataset.st = 'search'; await sleep(2200);
+    rides.dataset.st = 'found'; await sleep(3200);
+    rides.dataset.st = 'idle'; busy = false;
+  }
+  findBtn.addEventListener('click', e => { e.preventDefault(); userUntil = Date.now() + 12000; runSearch(); });
+  let ridesOn = false; whenVisible(rides, v => ridesOn = v);
+  (async function ridesAuto(){
+    const offers = [3200, 1800, 2700, 4000];
+    let i = 0;
+    while (true){
+      await sleep(1500);
+      if (!ridesOn || busy || Date.now() < userUntil) continue;
+      const from = +rRange.value, to = offers[i++ % offers.length], t0 = performance.now();
+      await new Promise(res => { const f = t => { const p = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - p, 3); setFare(Math.round((from + (to - from) * e) / 100) * 100); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+      await sleep(700);
+      if (Date.now() < userUntil) continue;
+      await runSearch();
+    }
+  })();
+
+  /* ---------- LIVE TILE ---------- */
+  const viewers = $$('#viewers .viewer'), timer = $('#liveTimer');
+  let sec = 0, liveOn = false;
+  whenVisible($('#viewers'), v => liveOn = v);
+  setInterval(() => { if (!liveOn) return; sec++; timer.textContent = String(Math.floor(sec/60)).padStart(2,'0') + ':' + String(sec%60).padStart(2,'0'); }, 1000);
+  (async function(){ while (true){ while(!liveOn) await sleep(400); for (const v of viewers){ await sleep(1200); v.classList.add('on'); } await sleep(4000); viewers.forEach(v => v.classList.remove('on')); await sleep(800); } })();
+
+  /* ---------- DISPATCH TILE ---------- */
+  const pkg = $('#pkg'), dsteps = $$('#dsteps span'), dstage = pkg.parentNode;
+  let dispOn = false; whenVisible(dstage, v => dispOn = v);
+  function sizePath(){
+    const w = dstage.clientWidth, h = Math.max(80, dstage.clientHeight - 44);
+    const X = x => (x / 300 * w).toFixed(1), Y = y => (y / 140 * h).toFixed(1);
+    const d = `M${X(20)} ${Y(110)} C ${X(90)} ${Y(110)}, ${X(80)} ${Y(30)}, ${X(150)} ${Y(40)} S ${X(230)} ${Y(100)}, ${X(280)} ${Y(30)}`;
+    const svg = $('#dsvg'); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    $('#dpath').setAttribute('d', d);
+    $('#dA').setAttribute('cx', X(20)); $('#dA').setAttribute('cy', Y(110));
+    $('#dB').setAttribute('cx', X(280)); $('#dB').setAttribute('cy', Y(30));
+    pkg.style.offsetPath = `path('${d}')`;
+  }
+  sizePath(); new ResizeObserver(sizePath).observe(dstage);
+  (async function(){
+    while (true){
+      while(!dispOn) await sleep(400);
+      dsteps.forEach(s => s.classList.remove('on'));
+      pkg.style.transition = 'none'; pkg.style.offsetDistance = '0%'; await sleep(60);
+      dsteps[0].classList.add('on'); await sleep(900);
+      pkg.style.transition = reduce ? 'none' : 'offset-distance 3.6s cubic-bezier(.45,.05,.4,1)'; pkg.style.offsetDistance = '100%';
+      dsteps[1].classList.add('on'); await sleep(3700);
+      dsteps[2].classList.add('on'); await sleep(2400);
+    }
+  })();
+
+  /* ---------- GROUP TILE ---------- */
+  const seats = $$('#seats .seat'), gnum = $('#gnum');
+  let grpOn = false; whenVisible($('#seats'), v => grpOn = v);
+  (async function(){
+    while (true){
+      while(!grpOn) await sleep(400);
+      seats.forEach(s => s.classList.remove('on')); gnum.textContent = '0 of 6'; await sleep(600);
+      for (let i = 0; i < seats.length; i++){ seats[i].classList.add('on'); gnum.textContent = (i+1) + ' of 6'; await sleep(650); }
+      gnum.textContent = 'Ready to go'; await sleep(3000);
+    }
+  })();
+
+  /* ---------- SHARED TILE ---------- */
+  const split = $('#split'), share = $('#share');
+  let shOn = false; whenVisible(split, v => shOn = v);
+  (async function(){
+    while (true){
+      while(!shOn) await sleep(400);
+      split.classList.remove('go'); share.textContent = '₦3,000'; void split.offsetWidth; await sleep(500);
+      split.classList.add('go'); await sleep(1500);
+      tween(share, 3000, 1500, 1000, '₦'); await sleep(4200);
+    }
+  })();
+
+  /* ---------- COMMISSION TILE ---------- */
+  const arc = $('#ringArc'), ringVal = $('#ringVal'), ledFare = $('#ledFare');
+  let cmOn = false; whenVisible(arc.closest('.comm-viz'), v => cmOn = v);
+  (async function(){
+    while (true){
+      while(!cmOn) await sleep(400);
+      arc.style.transition = 'none'; arc.style.strokeDashoffset = 377; ringVal.textContent = '0'; ledFare.textContent = '0'; void arc.getBoundingClientRect();
+      await sleep(300);
+      arc.style.transition = ''; arc.style.strokeDashoffset = 0;
+      tween(ringVal, 0, 100, 1600); tween(ledFare, 0, 28400, 1800);
+      await sleep(6000);
+    }
+  })();
+
+  /* hide the floating download bar while the features are on screen */
+
+  /* ---------- MOBILE CAROUSEL DOTS ---------- */
+  const bento = $('.bento'), tiles = $$('.bento .tile'), dots = $('#dots'), bcount = $('#bcount');
+  const names = tiles.map(t => t.querySelector('h3').textContent);
+  tiles.forEach((t, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', names[i]); b.addEventListener('click', () => bento.scrollTo({left: t.offsetLeft - tiles[0].offsetLeft, behavior:'smooth'})); dots.appendChild(b); });
+  function syncDots(){
+    const x = bento.scrollLeft; let idx = 0, best = 1e9;
+    tiles.forEach((t, i) => { const d = Math.abs((t.offsetLeft - tiles[0].offsetLeft) - x); if (d < best){ best = d; idx = i; } });
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i === idx));
+    bcount.textContent = (idx + 1) + ' of ' + tiles.length;
+  }
+  bento.addEventListener('scroll', syncDots, {passive:true}); syncDots();
+
+  /* ---------- JOURNEY + COUNTERS ---------- */
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); o.unobserve(e.target); } }), {threshold:.35}).observe($('#journey'));
+  const co = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ tween(e.target, 0, +e.target.dataset.count, 1800); co.unobserve(e.target); } }), {threshold:.6});
+  $$('[data-count]').forEach(el => co.observe(el));
+
+  /* ---------- DRIVER TOGGLE ---------- */
+  $$('.seg button').forEach(b => b.addEventListener('click', () => {
+    $$('.seg button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    const d = b.dataset.m === 'dispatch';
+    $('#applyBtn').textContent = d ? 'Apply to deliver' : 'Apply to drive';
+    $('#pk1h').textContent = d ? 'Deliveries all day' : 'More trips, more money';
+    $('#pk1').textContent = d ? 'Packages move across the city from morning to night, so you stay busy.' : 'Requests come in all day, so you stand to get more trips.';
+  }));
+
+  /* ---------- CALCULATOR ---------- */
+  const earn = $('#earn');
+  function calc(){
+    const v = +earn.value, other = v * .75, sabi = Math.max(0, v - 900), max = 80000;
+    $('#earnVal').textContent = fmt(v);
+    $('#otherVal').textContent = '₦' + fmt(other);
+    $('#sabiVal').textContent = '₦' + fmt(sabi);
+    $('#otherBar').style.width = (other / max * 100) + '%';
+    $('#sabiBar').style.width = (sabi / max * 100) + '%';
+    $('#monthVal').textContent = '₦' + fmt(Math.max(0, (sabi - other) * 30));
+    paint(earn);
+  }
+  earn.addEventListener('input', calc); calc();
+})();
+</script>
+</body>
+</html>
