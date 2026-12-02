@@ -712,3 +712,31 @@ a.prod-card{color:inherit}
   .earn-reward{font-size:38px}
   .risk-box{grid-template-columns:1fr}
 }
+
+/* ---------- launch film (home, after the hero) ---------- */
+.launch-video{background:var(--navy);color:#fff;padding:100px 0 90px}
+.launch-video + .band{border-top:1px solid rgba(255,255,255,.08)}
+.lv-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:44px}
+.lv-head .h2{color:#fff}
+.lv-accent{color:var(--cyan)}
+.lv-head .lede{color:rgba(255,255,255,.75)}
+.lv-frame{position:relative;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:#022C42;box-shadow:0 50px 100px -40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.lv-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#022C42}
+.lv-play{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;color:#fff;background:rgba(3,60,89,.28)}
+.lv-label{display:inline-flex;align-items:baseline;gap:10px;background:rgba(3,60,89,.92);padding:10px 18px;border-radius:999px;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.lv-ring{width:96px;height:96px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 14px rgba(255,255,255,.18),0 20px 40px -10px rgba(0,0,0,.45);transition:transform .3s var(--ease),box-shadow .3s}
+.lv-ring svg{width:40px;height:40px;margin-left:5px}
+.lv-play:hover .lv-ring{transform:scale(1.06);box-shadow:0 0 0 18px rgba(255,255,255,.22),0 20px 40px -10px rgba(0,0,0,.45)}
+.lv-play b{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.01em}
+.lv-play small{font-size:14px;font-weight:700;color:rgba(255,255,255,.8)}
+@media (max-width:960px){
+  .launch-video{padding:80px 0 70px}
+  .lv-head{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:30px}
+}
+@media (max-width:720px){
+  .lv-frame{border-radius:18px}
+  .lv-ring{width:72px;height:72px;box-shadow:0 0 0 10px rgba(255,255,255,.18)}
+  .lv-ring svg{width:30px;height:30px}
+  .lv-play b{font-size:16px}
+  .lv-label{padding:8px 14px}
+}
