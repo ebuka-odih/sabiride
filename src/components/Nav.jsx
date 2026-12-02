@@ -56,7 +56,8 @@ export default function Nav() {
     };
   }, [open]);
 
-  const isActive = (to) => pathname === to || pathname.startsWith(`${to}/`);
+  // Sabi Cash is a sub-page of Products, so Products stays highlighted there.
+  const isActive = (to) => pathname === to || pathname.startsWith(`${to}/`) || (to === '/products' && pathname === '/sabi-cash');
   const close = () => setOpen(false);
 
   return (

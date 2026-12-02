@@ -16,11 +16,11 @@ import { driveBetween, placeAlongSvg } from '../lib/drive.js';
  * The AI section is our own framing: every item is labelled "Roadmap" because
  * none of it is live in the app today.
  */
-const SABI_CASH_URL = 'https://sabicash.sabiride.net';
+const SABI_CASH_PATH = '/sabi-cash';
 
 const PRODUCTS = [
   { id: 'sabi-ride', icon: CarSimpleIcon, name: 'Sabi Ride', status: 'Live', tone: 'live', text: 'Rides, ride sharing, group rides and dispatch, available today in the Sabi Ride app.', cta: { label: 'Explore our services', to: '/services' } },
-  { id: 'sabi-cash', icon: WalletIcon, name: 'Sabi Cash', status: 'In development', tone: 'dev', text: 'Digital payments and Web3 financial infrastructure for the mobility economy.', cta: { label: 'Visit Sabi Cash', href: SABI_CASH_URL } },
+  { id: 'sabi-cash', icon: WalletIcon, name: 'Sabi Cash', status: 'In development', tone: 'dev', text: 'Digital payments and Web3 financial infrastructure for the mobility economy.', cta: { label: 'Explore Sabi Cash', to: SABI_CASH_PATH } },
   { id: 'sabi-invest', icon: ChartIcon, name: 'Sabi Invest', status: 'Coming soon', tone: 'soon', text: 'Investment opportunities in mobility assets, launching as part of Sabi Cash.', cta: { label: 'Learn more', to: '/products#invest' } },
 ];
 
@@ -207,7 +207,7 @@ export default function Products() {
       >
         <div className="hero-actions static">
           <a href="#ecosystem" className="btn btn-light">Explore the ecosystem</a>
-          <a href="#sabi-cash-detail" className="btn btn-line">Discover Sabi Cash</a>
+          <Link to={SABI_CASH_PATH} className="btn btn-line">Discover Sabi Cash</Link>
         </div>
       </PageHero>
 
@@ -302,7 +302,7 @@ export default function Products() {
             <Status tone="dev">In development</Status>
             <h3 className="list-title">What we're building</h3>
             <ul className="audience-list">{CASH_BUILDING.map((t) => <li key={t}><span className="tick"><CheckIcon /></span>{t}</li>)}</ul>
-            <a href={SABI_CASH_URL} target="_blank" rel="noopener noreferrer" className="btn btn-blue">Visit Sabi Cash <ArrowIcon /></a>
+            <Link to={SABI_CASH_PATH} className="btn btn-blue">Explore Sabi Cash <ArrowIcon /></Link>
           </div>
           <div className="cash-visual">
             <div className="cash-photo"><CashIllustration /></div>

@@ -586,3 +586,129 @@ body.menu-open{overflow:hidden}
 .ev-car-g{filter:drop-shadow(0 3px 4px rgba(3,60,89,.35))}
 @media (max-width:960px){.fphones{width:100%;margin:30px 0 0}}
 @media (max-width:360px){.hero h1{font-size:43px}}
+
+/* ==========================================================
+   Sabi Cash page
+   ========================================================== */
+.hero-actions .btn svg{width:18px;height:18px}
+.token-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.token-tags span{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:rgba(255,255,255,.85);padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:liveDot 1.8s ease-out infinite}
+@keyframes liveDot{to{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+
+/* hero coin */
+.hm-token{display:grid;place-items:center;min-height:420px}
+.token-glow{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(0,136,205,.55),transparent 65%);filter:blur(10px)}
+.token-orbit{position:absolute;width:330px;height:330px;border-radius:50%;border:1.5px dashed rgba(103,232,249,.3);animation:spin 30s linear infinite}
+.token-orbit span{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.token-orbit span:nth-child(1){top:-6px;left:50%;margin-left:-6px}
+.token-orbit span:nth-child(2){bottom:18%;left:2%}
+.token-orbit span:nth-child(3){bottom:18%;right:2%;background:var(--blue);box-shadow:0 0 14px var(--blue)}
+.token-coin{position:relative;width:190px;height:190px;border-radius:50%;background:linear-gradient(145deg,#38BDF8,var(--blue) 45%,#035A8A);box-shadow:inset 0 -10px 24px rgba(0,0,0,.25),inset 0 8px 18px rgba(255,255,255,.35),0 30px 60px -20px rgba(0,0,0,.6);animation:coinIn 1s var(--ease) both .2s,coinFloat 4s ease-in-out infinite 1.2s,coinTurn 6s ease-in-out infinite 1.2s}
+.token-face{position:absolute;inset:16px;border-radius:50%;border:3px solid rgba(255,255,255,.35);display:grid;place-content:center;justify-items:center;color:#fff}
+.token-face b{font-family:var(--display);font-size:78px;font-weight:800;line-height:.9}
+.token-face small{font-weight:900;letter-spacing:.18em;font-size:14px;opacity:.9}
+@keyframes coinIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes coinFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes coinTurn{0%,100%{rotate:y 0deg}50%{rotate:y 18deg}}
+.hm-chip svg{width:16px;height:16px;color:var(--blue)}
+.token-chip-a{left:0;top:10%;animation-delay:.9s,1.6s}
+.token-chip-b{right:0;top:42%;animation-delay:1.1s,1.9s}
+.token-chip-c{left:8%;bottom:6%;animation-delay:1.3s,2.2s}
+
+/* token bar */
+.token-bar{background:var(--paper);border-bottom:1px solid var(--hair);padding:22px 0}
+.token-bar-in{display:flex;flex-wrap:wrap;align-items:center;gap:18px 36px}
+.tb-item small{display:block;font-size:12px;font-weight:900;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.tb-item b{color:var(--navy)}
+.tb-address{flex:1;min-width:260px}
+.tb-address > div{display:flex;align-items:center;gap:10px;margin-top:2px;min-width:0}
+.tb-address code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--navy);background:#fff;border:1px solid var(--hair);padding:6px 10px;border-radius:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.copy-btn{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:13px;color:#fff;background:var(--navy);padding:7px 12px;border-radius:10px}
+.copy-btn svg{width:14px;height:14px}
+.tb-links{display:flex;gap:18px;flex-wrap:wrap}
+.tb-links .text-link{font-size:14px}
+
+/* ride-to-earn */
+.earn-steps{list-style:none;display:grid;gap:18px;margin-top:30px}
+.earn-steps li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.earn-n{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:18px}
+.earn-steps h3{font-family:var(--display);font-weight:800;font-size:20px;color:var(--navy);letter-spacing:-.02em}
+.earn-steps p{color:var(--mute);margin-top:2px}
+.earn-demo{position:relative;background:var(--night);border-radius:32px;padding:18px;max-width:440px;width:100%;margin:0 auto;box-shadow:0 40px 80px -40px rgba(3,60,89,.6)}
+.earn-road{position:relative;height:120px;border-radius:20px;background:#044A6E;overflow:hidden}
+.earn-road::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 22px,transparent 22px 44px);animation:roadMove 1s linear infinite}
+@keyframes roadMove{to{background-position:-44px 0}}
+.earn-car{top:50%;left:50%;width:46px;height:26px;transform:translate(-50%,-50%)}
+.earn-coin{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:linear-gradient(145deg,#FDE68A,#F59E0B);color:#78350F;font-weight:900;display:grid;place-items:center;opacity:0;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.earn-coin.pop{animation:coinPop 1.2s var(--ease) forwards}
+@keyframes coinPop{0%{opacity:0;transform:translateY(0) scale(.5)}30%{opacity:1;transform:translateY(-34px) scale(1.1)}100%{opacity:0;transform:translateY(-56px) scale(1)}}
+.earn-card{background:#fff;border-radius:22px;padding:20px 22px;margin-top:14px}
+.earn-card small{display:block;color:var(--mute);font-weight:700;font-size:13px}
+.earn-route{display:block;color:var(--navy);font-size:17px;margin-top:2px}
+.earn-reward{font-family:var(--display);font-weight:800;font-size:46px;letter-spacing:-.03em;color:var(--blue);margin:8px 0 12px;font-variant-numeric:tabular-nums}
+.earn-reward span{font-size:20px;color:var(--navy)}
+.earn-balance{display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--hair);font-size:14.5px;color:var(--mute)}
+.earn-balance b{color:var(--navy);font-variant-numeric:tabular-nums}
+
+/* staking */
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plan-card{position:relative;border:1px solid var(--hair);border-radius:var(--radius-lg);padding:32px;display:flex;flex-direction:column;background:#fff}
+.plan-card.featured{border-color:var(--blue);box-shadow:0 30px 60px -36px rgba(0,136,205,.6),inset 0 0 0 1px var(--blue)}
+.plan-flag{position:absolute;top:-13px;left:32px;background:var(--blue);color:#fff;font-size:12.5px;font-weight:900;padding:5px 12px;border-radius:999px}
+.plan-card h3{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;color:var(--navy)}
+.plan-min{display:block;color:var(--blue);margin-top:4px}
+.plan-card .audience-list{margin:22px 0 26px}
+.plan-card .btn{margin-top:auto}
+.btn-outline{border:1.5px solid var(--hair);color:var(--navy)}
+.btn-outline:hover{border-color:var(--navy)}
+
+/* tokenomics */
+.tokenomics{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.donut{position:relative;width:min(380px,100%);aspect-ratio:1;margin:0 auto}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut-track{fill:none;stroke:var(--line);stroke-width:22}
+.donut-seg{fill:none;stroke-width:22;stroke-linecap:butt;transition:stroke-dasharray 1.4s var(--ease)}
+.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut-center b{font-family:var(--display);font-weight:800;font-size:34px;color:var(--navy);letter-spacing:-.03em}
+.donut-center small{color:var(--mute);font-weight:700}
+.tk-legend{list-style:none;display:grid;gap:10px;margin-top:26px}
+.tk-legend li{display:grid;grid-template-columns:14px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--hair);border-radius:14px;padding:14px 18px;font-weight:700;color:var(--navy)}
+.tk-legend i{width:14px;height:14px;border-radius:4px}
+.tk-legend b{font-family:var(--display);font-size:22px;letter-spacing:-.02em}
+
+/* solana */
+.sol-list{display:grid;gap:14px}
+.sol-list > div{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;padding:20px 22px;border:1px solid var(--hair);border-radius:var(--radius-md)}
+.sol-list h3{font-family:var(--display);font-weight:800;font-size:20px;color:var(--navy)}
+.sol-list p{color:var(--mute)}
+
+/* ecosystem + partners */
+a.prod-card{color:inherit}
+.partners{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:30px}
+.partners small{font-weight:900;color:var(--mute);margin-right:6px}
+.partners span{font-family:var(--display);font-weight:800;font-size:18px;color:var(--navy);background:#fff;border:1px solid var(--hair);padding:10px 18px;border-radius:999px}
+
+/* risk */
+.risk{padding:60px 0}
+.risk-box{display:grid;grid-template-columns:40px 1fr;gap:18px;align-items:start;border:1px solid rgba(255,255,255,.14);border-radius:var(--radius-md);padding:26px}
+.risk-box > svg{width:32px;height:32px;color:#FBBF24}
+.risk-box h3{font-family:var(--display);font-weight:800;font-size:22px;color:#fff}
+.risk-box p{color:rgba(255,255,255,.72);margin-top:6px;max-width:80ch}
+.band-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+@media (max-width:960px){
+  .tokenomics{grid-template-columns:minmax(0,1fr);gap:40px}
+  .plan-grid{grid-template-columns:1fr}
+  .hm-token{min-height:360px}
+}
+@media (max-width:720px){
+  .token-coin{width:150px;height:150px}
+  .token-face b{font-size:60px}
+  .token-orbit,.token-glow{width:260px;height:260px}
+  .token-bar-in{gap:14px 24px}
+  .tb-address{min-width:0;flex-basis:100%}
+  .plan-card{padding:24px;border-radius:24px}
+  .earn-reward{font-size:38px}
+  .risk-box{grid-template-columns:1fr}
+}

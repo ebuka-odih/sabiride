@@ -94,14 +94,14 @@ export default function Services() {
 
       <section className="section" id="more">
         <div className="wrap">
-          <a className="more-card cash-card" href="https://sabicash.sabiride.net" target="_blank" rel="noopener noreferrer">
+          <Link className="more-card cash-card" to="/sabi-cash">
             <span className="icon-chip"><WalletIcon /></span>
             <div>
               <h3>Sabi Cash</h3>
-              <p>Part of the Sabi Ride family of products.</p>
+              <p>Earn $SBC rewards on every ride, pay for trips and stake your tokens on Solana.</p>
             </div>
-            <span className="text-link">Visit Sabi Cash <ArrowIcon /></span>
-          </a>
+            <span className="text-link">Explore Sabi Cash <ArrowIcon /></span>
+          </Link>
         </div>
       </section>
 

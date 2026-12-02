@@ -29,7 +29,7 @@ export default function Footer() {
             <Link to="/services#svc-food">Food delivery</Link>
             <Link to="/services#svc-groceries">Groceries</Link>
             <Link to="/products">Our products</Link>
-            <Link to="/products#sabi-cash-detail">Sabi Cash</Link>
+            <Link to="/sabi-cash">Sabi Cash</Link>
           </div>
           <div>
             <h6>Company</h6>

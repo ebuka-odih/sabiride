@@ -3,6 +3,7 @@ import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
 import Services from './pages/Services.jsx';
 import Products from './pages/Products.jsx';
+import SabiCash from './pages/SabiCash.jsx';
 import HowItWorks from './pages/HowItWorks.jsx';
 import SafetyPage from './pages/SafetyPage.jsx';
 import About from './pages/About.jsx';
@@ -20,6 +21,8 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="services" element={<Services />} />
         <Route path="products" element={<Products />} />
+        <Route path="sabi-cash" element={<SabiCash />} />
+        <Route path="sabicash" element={<SabiCash />} />
         <Route path="how-it-works" element={<HowItWorks />} />
         <Route path="safety" element={<SafetyPage />} />
         <Route path="about" element={<About />} />
